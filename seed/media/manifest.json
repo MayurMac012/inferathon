@@ -1,0 +1,56 @@
+{
+  "voice_notes": [
+    {
+      "file": "voice_hinglish_maggi.ogg",
+      "language": "hinglish",
+      "transcript": "Maggi 10 box aur sunflower oil 15 litre chahiye",
+      "buyer_id": "BUY001"
+    },
+    {
+      "file": "voice_marathi_order.ogg",
+      "language": "marathi",
+      "transcript": "मला मॅगी 10 बॉक्स आणि सूर्यफूल तेल 15 लिटर हवे",
+      "buyer_id": "BUY003"
+    },
+    {
+      "file": "voice_english_dal.ogg",
+      "language": "english",
+      "transcript": "Please send 5kg Toor dal and 10kg Aashirvaad atta",
+      "buyer_id": "BUY002"
+    }
+  ],
+  "chit_images": [
+    {
+      "file": "chit_hinglish_list.jpg",
+      "language": "hinglish",
+      "ocr_expected": "Maggi 10 box\nSurf Excel 2kg\nAriel 1kg x 5",
+      "buyer_id": "BUY005"
+    },
+    {
+      "file": "chit_marathi_mixed.jpg",
+      "language": "marathi",
+      "ocr_expected": "मॅगी 10 बॉक्स\nतूर डाळ 5 किलो",
+      "buyer_id": "BUY007"
+    },
+    {
+      "file": "chit_english_po.jpg",
+      "language": "english",
+      "ocr_expected": "India Gate 5kg x 2\nSaffola 5L x 1",
+      "buyer_id": "BUY002"
+    }
+  ],
+  "pdf_orders": [
+    {
+      "file": "po_nashik_city_01.pdf",
+      "language": "english",
+      "content": "Purchase Order: Maggi 12pk x 20, Surf Excel 2kg x 10",
+      "buyer_id": "BUY013"
+    },
+    {
+      "file": "po_nashik_road_01.pdf",
+      "language": "english",
+      "content": "Purchase Order: Parle-G 1kg x 50, Tata Tea 500g x 20",
+      "buyer_id": "BUY004"
+    }
+  ]
+}

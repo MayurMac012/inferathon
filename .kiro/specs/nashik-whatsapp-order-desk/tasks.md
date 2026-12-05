@@ -128,18 +128,18 @@ This plan implements the full Nashik Wholesale Kirana AI WhatsApp Order Desk in 
   - [~] 8.6 Run `pytest tests/test_orders_api.py` and confirm all tests pass
     _Requirements: 15.5_
 
-- [ ] 9. Seed Data
-  - [~] 9.1 Create `scripts/seed.py` with `seed_catalog()`: insert ≥ 60 SKUs across categories (Maggi variants, Parle-G, oils, Surf Excel, atta, dal, rice, biscuits, detergents) with English names, Hindi aliases, Marathi aliases, pack sizes, unit prices
+- [x] 9. Seed Data
+  - [x] 9.1 Create `scripts/seed.py` with `seed_catalog()`: insert ≥ 60 SKUs across categories (Maggi variants, Parle-G, oils, Surf Excel, atta, dal, rice, biscuits, detergents) with English names, Hindi aliases, Marathi aliases, pack sizes, unit prices
     _Requirements: 12.1_
-  - [~] 9.2 Add `seed_buyers()`: insert 15–20 Nashik-area buyers with names, phones, route assignments (`nashik_city`, `nashik_road`, `igatpuri`, `sinnar`), credit limits, outstanding dues, some entries > 30 days overdue
+  - [x] 9.2 Add `seed_buyers()`: insert 15–20 Nashik-area buyers with names, phones, route assignments (`nashik_city`, `nashik_road`, `igatpuri`, `sinnar`), credit limits, outstanding dues, some entries > 30 days overdue
     _Requirements: 12.2_
-  - [~] 9.3 Add `seed_policies()`: one `mov` row per route, one `approval_threshold` row per route, one `route` row per route (delivery days), ≥ 5 `scheme` rows (Maggi carton discount, oil bulk discount, atta bag tier, biscuit volume discount, detergent monthly scheme)
+  - [x] 9.3 Add `seed_policies()`: one `mov` row per route, one `approval_threshold` row per route, one `route` row per route (delivery days), ≥ 5 `scheme` rows (Maggi carton discount, oil bulk discount, atta bag tier, biscuit volume discount, detergent monthly scheme)
     _Requirements: 12.3_
-  - [~] 9.4 Create `seed/media/` with 3 `.ogg` voice notes, 3 `.jpg` chit images, 2 `.pdf` PO files; write `seed/media/manifest.json` with metadata for each file
+  - [x] 9.4 Create `seed/media/` with 3 `.ogg` voice notes, 3 `.jpg` chit images, 2 `.pdf` PO files; write `seed/media/manifest.json` with metadata for each file
     _Requirements: 12.4_
-  - [~] 9.5 Add `seed_text_messages()`: insert ≥ 20 sample text message records covering Hinglish, Marathi, English, messy references, edge cases
+  - [x] 9.5 Add `seed_text_messages()`: insert ≥ 20 sample text message records covering Hinglish, Marathi, English, messy references, edge cases
     _Requirements: 12.4_
-  - [~] 9.6 Implement idempotent re-seeding: `DELETE FROM` each table in FK-safe order before inserting; run `python scripts/seed.py` twice and assert row counts are identical
+  - [x] 9.6 Implement idempotent re-seeding: `DELETE FROM` each table in FK-safe order before inserting; run `python scripts/seed.py` twice and assert row counts are identical
     _Requirements: 12.5_
 
 - [ ] 10. Simulator UI

@@ -747,6 +747,21 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470484236
+      },
+      {
+        "executionId": "92eb245a-ce50-4364-b719-21c2b5941ed9",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796497481353
+      },
+      {
+        "executionId": "fc1f774b-2971-4996-ba85-d72be73a62ed",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796497755054
+      },
+      {
+        "executionId": "fc1f774b-2971-4996-ba85-d72be73a62ed",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796497857857
       }
     ],
     "9.2 Add `seed_buyers()`: insert 15–20 Nashik-area buyers with names, phones, route assignments (`nashik_city`, `nashik_road`, `igatpuri`, `sinnar`), credit limits, outstanding dues, some entries > 30 days overdue": [
@@ -754,6 +769,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470484298
+      },
+      {
+        "executionId": "fc1f774b-2971-4996-ba85-d72be73a62ed",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796497865337
       }
     ],
     "9.3 Add `seed_policies()`: one `mov` row per route, one `approval_threshold` row per route, one `route` row per route (delivery days), ≥ 5 `scheme` rows (Maggi carton discount, oil bulk discount, atta bag tier, biscuit volume discount, detergent monthly scheme)": [
@@ -761,6 +781,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470484360
+      },
+      {
+        "executionId": "fc1f774b-2971-4996-ba85-d72be73a62ed",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796497866345
       }
     ],
     "9.4 Create `seed/media/` with 3 `.ogg` voice notes, 3 `.jpg` chit images, 2 `.pdf` PO files; write `seed/media/manifest.json` with metadata for each file": [
@@ -768,6 +793,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470484423
+      },
+      {
+        "executionId": "fc1f774b-2971-4996-ba85-d72be73a62ed",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796497871570
       }
     ],
     "9.5 Add `seed_text_messages()`: insert ≥ 20 sample text message records covering Hinglish, Marathi, English, messy references, edge cases": [
@@ -775,6 +805,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470484486
+      },
+      {
+        "executionId": "fc1f774b-2971-4996-ba85-d72be73a62ed",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796497872091
       }
     ],
     "9.6 Implement idempotent re-seeding: `DELETE FROM` each table in FK-safe order before inserting; run `python scripts/seed.py` twice and assert row counts are identical": [
@@ -782,6 +817,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470484547
+      },
+      {
+        "executionId": "fc1f774b-2971-4996-ba85-d72be73a62ed",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796497877274
       }
     ],
     "10.1 Create `web/index.html` (Jinja2 template): two-column layout — left: WhatsApp-style chat bubble list with text input, file/audio upload, send button; right: reasoning trace panel": [
@@ -908,6 +948,13 @@
         "executionId": "25b887e6-a46a-4448-abe4-3a898e0eb9c1",
         "chatSessionId": "sess_a33c23bf-5327-4e11-afc2-d60b9cbd0534",
         "timestamp": 1796492572234
+      }
+    ],
+    "9. Seed Data": [
+      {
+        "executionId": "fc1f774b-2971-4996-ba85-d72be73a62ed",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796497877349
       }
     ]
   }
