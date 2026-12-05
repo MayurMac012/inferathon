@@ -103,13 +103,13 @@ This plan implements the full Nashik Wholesale Kirana AI WhatsApp Order Desk in 
     _Requirements: 15.5_
 
 - [ ] 7. Reply Generation, Guard, and Multi-Turn State
-  - [~] 7.1 Create `app/agent/reply.py`: `compose_reply(pipeline_state, language, conn)` — build draft string; call `sie_client.generate_reply` for Hinglish/Marathi; call `sie_client.guard` before sending; on `UNSAFE` verdict substitute neutral fallback and log violation to `agent_traces`
+  - [x] 7.1 Create `app/agent/reply.py`: `compose_reply(pipeline_state, language, conn)` — build draft string; call `sie_client.generate_reply` for Hinglish/Marathi; call `sie_client.guard` before sending; on `UNSAFE` verdict substitute neutral fallback and log violation to `agent_traces`
     _Requirements: 3.3, 3.4, 8.1, 8.2, 8.3, 8.4, 8.5_
-  - [~] 7.2 Implement multi-turn routing in `pipeline.py`: on `CLARIFYING` state parse buyer selection → resolve item → continue from rules; on `DRAFT` state detect confirmation tokens (`yes`, `haan`, `ho`, `confirm`) → transition to `PENDING_APPROVAL`; detect edit commands → update existing order
+  - [x] 7.2 Implement multi-turn routing in `pipeline.py`: on `CLARIFYING` state parse buyer selection → resolve item → continue from rules; on `DRAFT` state detect confirmation tokens (`yes`, `haan`, `ho`, `confirm`) → transition to `PENDING_APPROVAL`; detect edit commands → update existing order
     _Requirements: 9.1, 9.2, 9.3, 9.4, 9.5, 9.6_
-  - [~] 7.3 Implement approval handlers in `app/api/approvals.py`: approve → `CONFIRMED`, decrement stock, guard-checked buyer reply; reject → `REJECTED`, guard-checked cancellation reply
+  - [x] 7.3 Implement approval handlers in `app/api/approvals.py`: approve → `CONFIRMED`, decrement stock, guard-checked buyer reply; reject → `REJECTED`, guard-checked cancellation reply
     _Requirements: 7.1, 7.3, 7.4, 7.6_
-  - [~] 7.4 Write `tests/test_reply.py`: SAFE guard sends draft (Property 16 safe path), UNSAFE guard sends fallback not draft (Property 16), Hinglish reply stays Roman, Marathi triggers `generate_reply`, confirmation token transitions to `PENDING_APPROVAL`
+  - [x] 7.4 Write `tests/test_reply.py`: SAFE guard sends draft (Property 16 safe path), UNSAFE guard sends fallback not draft (Property 16), Hinglish reply stays Roman, Marathi triggers `generate_reply`, confirmation token transitions to `PENDING_APPROVAL`
     _Requirements: 8.2, 8.3, 8.5, 9.3_
   - [~] 7.5 Run `pytest tests/test_reply.py` and confirm all tests pass
     _Requirements: 15.5_

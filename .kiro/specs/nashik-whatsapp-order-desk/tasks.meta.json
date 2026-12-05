@@ -615,6 +615,16 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470483541
+      },
+      {
+        "executionId": "e31a266a-2a32-4432-88da-77a1b1fce45c",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796494613514
+      },
+      {
+        "executionId": "e31a266a-2a32-4432-88da-77a1b1fce45c",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796495131568
       }
     ],
     "7.2 Implement multi-turn routing in `pipeline.py`: on `CLARIFYING` state parse buyer selection → resolve item → continue from rules; on `DRAFT` state detect confirmation tokens (`yes`, `haan`, `ho`, `confirm`) → transition to `PENDING_APPROVAL`; detect edit commands → update existing order": [
@@ -622,6 +632,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470483599
+      },
+      {
+        "executionId": "e31a266a-2a32-4432-88da-77a1b1fce45c",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796495132782
       }
     ],
     "7.3 Implement approval handlers in `app/api/approvals.py`: approve → `CONFIRMED`, decrement stock, guard-checked buyer reply; reject → `REJECTED`, guard-checked cancellation reply": [
@@ -629,6 +644,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470483660
+      },
+      {
+        "executionId": "e31a266a-2a32-4432-88da-77a1b1fce45c",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796495136976
       }
     ],
     "7.4 Write `tests/test_reply.py`: SAFE guard sends draft (Property 16 safe path), UNSAFE guard sends fallback not draft (Property 16), Hinglish reply stays Roman, Marathi triggers `generate_reply`, confirmation token transitions to `PENDING_APPROVAL`": [
@@ -636,6 +656,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470483718
+      },
+      {
+        "executionId": "e31a266a-2a32-4432-88da-77a1b1fce45c",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796495137993
       }
     ],
     "7.5 Run `pytest tests/test_reply.py` and confirm all tests pass": [
