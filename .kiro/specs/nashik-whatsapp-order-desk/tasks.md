@@ -37,19 +37,19 @@ This plan implements the full Nashik Wholesale Kirana AI WhatsApp Order Desk in 
     _Requirements: 15.5_
 
 - [ ] 3. FastAPI Application Shell and API Endpoints
-  - [~] 3.1 Create `app/main.py`: run DDL at startup, load `ModelConfig`, mount routers, serve `web/` as static files
+  - [x] 3.1 Create `app/main.py`: run DDL at startup, load `ModelConfig`, mount routers, serve `web/` as static files
     _Requirements: 1.1, 11.3_
-  - [~] 3.2 Create `app/api/webhook.py`: `POST /webhook/whatsapp` accepting `WhatsAppPayload` (Pydantic, `from` aliased to `from_`), returning `WebhookResponse`; HTTP 422 on malformed payload
+  - [x] 3.2 Create `app/api/webhook.py`: `POST /webhook/whatsapp` accepting `WhatsAppPayload` (Pydantic, `from` aliased to `from_`), returning `WebhookResponse`; HTTP 422 on malformed payload
     _Requirements: 1.1, 1.3, 1.4_
-  - [~] 3.3 Implement `GET /webhook/whatsapp` with `Query(alias="hub.mode")`, `Query(alias="hub.verify_token")`, `Query(alias="hub.challenge")`; return HTTP 200 + challenge on valid token, HTTP 403 otherwise
+  - [x] 3.3 Implement `GET /webhook/whatsapp` with `Query(alias="hub.mode")`, `Query(alias="hub.verify_token")`, `Query(alias="hub.challenge")`; return HTTP 200 + challenge on valid token, HTTP 403 otherwise
     _Requirements: 1.2_
-  - [~] 3.4 Create `app/api/orders.py`: `GET /orders/{order_id}` (full `OrderDetail`), `GET /orders` (paginated, filters by `buyer_id`/`status`), `GET /traces/{trace_id}`
+  - [x] 3.4 Create `app/api/orders.py`: `GET /orders/{order_id}` (full `OrderDetail`), `GET /orders` (paginated, filters by `buyer_id`/`status`), `GET /traces/{trace_id}`
     _Requirements: 10.1, 10.2, 10.4_
-  - [~] 3.5 Create `app/api/approvals.py`: `GET /approvals`, `POST /approvals/{id}/approve`, `POST /approvals/{id}/reject`
+  - [x] 3.5 Create `app/api/approvals.py`: `GET /approvals`, `POST /approvals/{id}/approve`, `POST /approvals/{id}/reject`
     _Requirements: 7.2_
-  - [~] 3.6 Create `app/services/whatsapp.py` with `MockWhatsAppAdapter` (stores outgoing message in DB) and `MetaWhatsAppAdapter` (calls Meta Cloud API); select via `WHATSAPP_MODE` env var
+  - [x] 3.6 Create `app/services/whatsapp.py` with `MockWhatsAppAdapter` (stores outgoing message in DB) and `MetaWhatsAppAdapter` (calls Meta Cloud API); select via `WHATSAPP_MODE` env var
     _Requirements: 7.3, 7.4_
-  - [~] 3.7 Write `tests/test_api.py`: 422 on bad payload, 200+challenge for valid verify token, 403 for invalid token, 403 for wrong hub.mode
+  - [x] 3.7 Write `tests/test_api.py`: 422 on bad payload, 200+challenge for valid verify token, 403 for invalid token, 403 for wrong hub.mode
     _Requirements: 1.2, 1.4_
   - [~] 3.8 Run `pytest tests/test_api.py` and confirm all tests pass
     _Requirements: 15.5_

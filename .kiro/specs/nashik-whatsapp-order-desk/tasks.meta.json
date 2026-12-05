@@ -277,6 +277,16 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470481719
+      },
+      {
+        "executionId": "49987ecc-6bfd-4246-acb4-347d396d768f",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796487043543
+      },
+      {
+        "executionId": "49987ecc-6bfd-4246-acb4-347d396d768f",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796487169498
       }
     ],
     "3.2 Create `app/api/webhook.py`: `POST /webhook/whatsapp` accepting `WhatsAppPayload` (Pydantic, `from` aliased to `from_`), returning `WebhookResponse`; HTTP 422 on malformed payload": [
@@ -284,6 +294,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470481780
+      },
+      {
+        "executionId": "49987ecc-6bfd-4246-acb4-347d396d768f",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796487174013
       }
     ],
     "3.3 Implement `GET /webhook/whatsapp` with `Query(alias=\"hub.mode\")`, `Query(alias=\"hub.verify_token\")`, `Query(alias=\"hub.challenge\")`; return HTTP 200 + challenge on valid token, HTTP 403 otherwise": [
@@ -291,6 +306,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470481838
+      },
+      {
+        "executionId": "49987ecc-6bfd-4246-acb4-347d396d768f",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796487177959
       }
     ],
     "3.4 Create `app/api/orders.py`: `GET /orders/{order_id}` (full `OrderDetail`), `GET /orders` (paginated, filters by `buyer_id`/`status`), `GET /traces/{trace_id}`": [
@@ -298,6 +318,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470481897
+      },
+      {
+        "executionId": "49987ecc-6bfd-4246-acb4-347d396d768f",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796487182279
       }
     ],
     "3.5 Create `app/api/approvals.py`: `GET /approvals`, `POST /approvals/{id}/approve`, `POST /approvals/{id}/reject`": [
@@ -305,6 +330,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470481955
+      },
+      {
+        "executionId": "49987ecc-6bfd-4246-acb4-347d396d768f",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796487187400
       }
     ],
     "3.6 Create `app/services/whatsapp.py` with `MockWhatsAppAdapter` (stores outgoing message in DB) and `MetaWhatsAppAdapter` (calls Meta Cloud API); select via `WHATSAPP_MODE` env var": [
@@ -312,6 +342,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470482019
+      },
+      {
+        "executionId": "49987ecc-6bfd-4246-acb4-347d396d768f",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796487192009
       }
     ],
     "3.7 Write `tests/test_api.py`: 422 on bad payload, 200+challenge for valid verify token, 403 for invalid token, 403 for wrong hub.mode": [
@@ -319,6 +354,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470482079
+      },
+      {
+        "executionId": "49987ecc-6bfd-4246-acb4-347d396d768f",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796487196641
       }
     ],
     "3.8 Run `pytest tests/test_api.py` and confirm all tests pass": [
