@@ -417,6 +417,16 @@
         "executionId": "6c746f7e-6408-4c3c-b5cd-f23670b8d39a",
         "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
         "timestamp": 1796492392881
+      },
+      {
+        "executionId": "e03bcbc7-739a-4c06-aadd-e332fa7dc175",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796493384910
+      },
+      {
+        "executionId": "e03bcbc7-739a-4c06-aadd-e332fa7dc175",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796493454183
       }
     ],
     "4.4 Write `tests/test_perceive.py` and `tests/test_extract.py`: each message type routes to correct SIE method, intent enum always valid (Property 4), extraction returns schema-conforming output (Property 5), non-order intent produces no order row (Property 6)": [
@@ -786,6 +796,13 @@
         "executionId": "4d941e21-472a-4d9b-83dd-a792fd530f71",
         "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
         "timestamp": 1796486971531
+      }
+    ],
+    "5. Catalog Indexer and SKU Matching": [
+      {
+        "executionId": "25b887e6-a46a-4448-abe4-3a898e0eb9c1",
+        "chatSessionId": "sess_a33c23bf-5327-4e11-afc2-d60b9cbd0534",
+        "timestamp": 1796492572234
       }
     ]
   }

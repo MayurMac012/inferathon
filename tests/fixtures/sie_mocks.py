@@ -109,6 +109,15 @@ _ENCODE: dict[str, Any] = {
     "batch_20": [_make_vector(i) for i in range(1, 21)],
 }
 
+
+def _encode_for_batch(texts: list[str]) -> list[list[float]]:
+    """
+    Return one pre-normalised vector per text deterministically.
+    Used by the encode mock to handle arbitrary batch sizes without
+    requiring a registered hash for every possible input.
+    """
+    return [_make_vector(abs(hash(t)) % 100 + 1) for t in texts]
+
 _RERANK: dict[str, Any] = {
     "_default": [
         {"text": "Maggi Noodles 12pk Box", "score": 0.92},
@@ -172,12 +181,17 @@ _REGISTRY: dict[str, dict[str, Any]] = {
 ALL_METHODS = list(_REGISTRY.keys())
 
 
-def get_mock(method: str, input_hash: str) -> Any:
+def get_mock(method: str, input_hash: str, raw_args: Any = None) -> Any:
     if method not in _REGISTRY:
         raise KeyError(f"No mock registered for SIE method {method!r}")
     bucket = _REGISTRY[method]
     if input_hash in bucket:
         return bucket[input_hash]
+    # For encode: if the first arg is a list, return one vector per element
+    if method == "encode" and raw_args is not None:
+        texts = raw_args[0] if raw_args else []
+        if isinstance(texts, list) and len(texts) > 0:
+            return _encode_for_batch(texts)
     return bucket["_default"]
 
 

@@ -66,18 +66,18 @@ This plan implements the full Nashik Wholesale Kirana AI WhatsApp Order Desk in 
   - [~] 4.5 Run `pytest tests/test_perceive.py tests/test_extract.py` and confirm all tests pass
     _Requirements: 15.5_
 
-- [ ] 5. Catalog Indexer and SKU Matching
-  - [~] 5.1 Create `app/agent/indexer.py`: load `catalog` rows (tagged `row_type="catalog"`) and `policies` rows of type `scheme`/`route` (tagged `row_type="policy"`); build document strings; call `sie_client.encode` in a single batch; store `(N×D float32)` matrix and `(row_type, row_id)` list in module-level `CatalogIndex`
+- [x] 5. Catalog Indexer and SKU Matching
+  - [x] 5.1 Create `app/agent/indexer.py`: load `catalog` rows (tagged `row_type="catalog"`) and `policies` rows of type `scheme`/`route` (tagged `row_type="policy"`); build document strings; call `sie_client.encode` in a single batch; store `(N×D float32)` matrix and `(row_type, row_id)` list in module-level `CatalogIndex`
     _Requirements: 5.1, 5.7_
-  - [~] 5.2 Implement `CatalogIndex.retrieve(query_text, top_k, row_type)`: `sie_client.encode` on query, pre-normalised cosine similarity, filter by `row_type` before `argsort`, return top-k entries
+  - [x] 5.2 Implement `CatalogIndex.retrieve(query_text, top_k, row_type)`: `sie_client.encode` on query, pre-normalised cosine similarity, filter by `row_type` before `argsort`, return top-k entries
     _Requirements: 5.1, 5.7_
-  - [~] 5.3 Create `app/agent/match.py`: per-item loop calling `retrieve(raw_name, 20, "catalog")` then `sie_client.rerank` then threshold logic; return `MatchResult(decision, sku_id, confidence, candidates_with_scores)`
+  - [x] 5.3 Create `app/agent/match.py`: per-item loop calling `retrieve(raw_name, 20, "catalog")` then `sie_client.rerank` then threshold logic; return `MatchResult(decision, sku_id, confidence, candidates_with_scores)`
     _Requirements: 5.2, 5.3, 5.4, 5.5, 5.6_
-  - [~] 5.4 Integrate matching into `pipeline.py`: populate `order_items` rows; set `conversations.state = 'CLARIFYING'` and store options in `context_json` when any item is `ambiguous`
+  - [x] 5.4 Integrate matching into `pipeline.py`: populate `order_items` rows; set `conversations.state = 'CLARIFYING'` and store options in `context_json` when any item is `ambiguous`
     _Requirements: 5.3, 5.4, 5.5, 9.1, 9.2_
-  - [~] 5.5 Write `tests/test_match.py`: retrieval ≤ 20 results (Property 7), `row_type` filter isolates catalog from policy, reranker sorted descending (Property 8), `no_match` never commits SKU (Property 9), `ambiguous` triggers `CLARIFYING` state, `matched` at ≥ 0.85 commits correct SKU
+  - [x] 5.5 Write `tests/test_match.py`: retrieval ≤ 20 results (Property 7), `row_type` filter isolates catalog from policy, reranker sorted descending (Property 8), `no_match` never commits SKU (Property 9), `ambiguous` triggers `CLARIFYING` state, `matched` at ≥ 0.85 commits correct SKU
     _Requirements: 5.1, 5.2, 5.3, 5.4, 5.5_
-  - [~] 5.6 Run `pytest tests/test_match.py` and confirm all tests pass
+  - [x] 5.6 Run `pytest tests/test_match.py` and confirm all tests pass
     _Requirements: 15.5_
 
 - [ ] 6. Deterministic Rules Engine

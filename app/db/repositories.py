@@ -234,6 +234,39 @@ def get_buyer(conn: sqlite3.Connection, buyer_id: str) -> dict[str, Any] | None:
     return _row_to_dict(cur.fetchone())
 
 
+def get_buyer_by_phone(conn: sqlite3.Connection, phone: str) -> dict[str, Any] | None:
+    """Return the buyers row for *phone*, or None if not found."""
+    conn.row_factory = sqlite3.Row
+    cur = conn.execute("SELECT * FROM buyers WHERE phone = ?", (phone,))
+    return _row_to_dict(cur.fetchone())
+
+
+def get_or_create_buyer_stub(
+    conn: sqlite3.Connection,
+    phone: str,
+) -> dict[str, Any]:
+    """
+    Return the buyer row for *phone*, creating a stub row if absent.
+    The stub uses route_id='nashik_city' and credit_limit=0.0.
+    """
+    existing = get_buyer_by_phone(conn, phone)
+    if existing is not None:
+        return existing
+
+    buyer_id = _new_id()
+    conn.row_factory = sqlite3.Row
+    conn.execute(
+        """
+        INSERT INTO buyers (id, name, phone, route_id, credit_limit)
+        VALUES (?, 'Unknown', ?, 'nashik_city', 0.0)
+        """,
+        (buyer_id, phone),
+    )
+    conn.commit()
+    cur = conn.execute("SELECT * FROM buyers WHERE id = ?", (buyer_id,))
+    return _row_to_dict(cur.fetchone())  # type: ignore[return-value]
+
+
 # ---------------------------------------------------------------------------
 # 7. get_stock
 # ---------------------------------------------------------------------------

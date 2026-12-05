@@ -71,7 +71,7 @@ class SIEClient:
     def _mock_response(self, method: str, *args: Any, **kwargs: Any) -> Any:
         from tests.fixtures.sie_mocks import get_mock
         h = _input_hash(*args, **kwargs)
-        return get_mock(method, h)
+        return get_mock(method, h, raw_args=args)
 
     @retry(**_RETRY)
     def _live_call(self, fn_name: str, *args: Any, **kwargs: Any) -> Any:
