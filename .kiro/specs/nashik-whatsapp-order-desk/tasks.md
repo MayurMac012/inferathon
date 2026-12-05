@@ -55,13 +55,13 @@ This plan implements the full Nashik Wholesale Kirana AI WhatsApp Order Desk in 
     _Requirements: 15.5_
 
 - [ ] 4. Agent Pipeline — Perception and Extraction
-  - [~] 4.1 Create `app/agent/perceive.py`: dispatch to `sie_client.transcribe` / `parse_image` / `parse_document` by message type; return `PerceptionResult(text, model_used, raw_output)`; store perceived text in `messages.body`
+  - [x] 4.1 Create `app/agent/perceive.py`: dispatch to `sie_client.transcribe` / `parse_image` / `parse_document` by message type; return `PerceptionResult(text, model_used, raw_output)`; store perceived text in `messages.body`
     _Requirements: 2.1, 2.2, 2.3, 2.4_
-  - [~] 4.2 Create `app/agent/extract.py`: call `sie_client.classify_intent`; for order intents call `sie_client.extract_order`; persist detected language to `conversations.language`; route non-order intents to stub handler
+  - [x] 4.2 Create `app/agent/extract.py`: call `sie_client.classify_intent`; for order intents call `sie_client.extract_order`; persist detected language to `conversations.language`; route non-order intents to stub handler
     _Requirements: 3.1, 3.2, 3.5, 4.1, 4.2, 4.3, 4.4, 4.5_
-  - [~] 4.3 Create the initial `app/agent/pipeline.py` stub: get/create `conversations` row, call `perceive`, call `extract`, persist message, return `PipelineResult` with `trace_id`
+  - [x] 4.3 Create the initial `app/agent/pipeline.py` stub: get/create `conversations` row, call `perceive`, call `extract`, persist message, return `PipelineResult` with `trace_id`
     _Requirements: 1.3, 1.5, 9.1_
-  - [~] 4.4 Write `tests/test_perceive.py` and `tests/test_extract.py`: each message type routes to correct SIE method, intent enum always valid (Property 4), extraction returns schema-conforming output (Property 5), non-order intent produces no order row (Property 6)
+  - [x] 4.4 Write `tests/test_perceive.py` and `tests/test_extract.py`: each message type routes to correct SIE method, intent enum always valid (Property 4), extraction returns schema-conforming output (Property 5), non-order intent produces no order row (Property 6)
     _Requirements: 4.1, 4.2, 4.4_
   - [~] 4.5 Run `pytest tests/test_perceive.py tests/test_extract.py` and confirm all tests pass
     _Requirements: 15.5_

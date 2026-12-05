@@ -1,7 +1,7 @@
 """
-Tasks 3.2 + 3.3 -- WhatsApp webhook endpoints.
+Tasks 3.2 + 3.3 + 4.3 -- WhatsApp webhook endpoints.
 
-POST /webhook/whatsapp  -- inbound message ingestion
+POST /webhook/whatsapp  -- inbound message ingestion (pipeline wired)
 GET  /webhook/whatsapp  -- Meta webhook verification handshake
 """
 
@@ -52,17 +52,18 @@ class WebhookResponse(BaseModel):
 async def inbound_webhook(payload: WhatsAppPayload) -> WebhookResponse:
     """
     Receive an inbound WhatsApp-style message and run the agent pipeline.
-
-    The full pipeline (perceive → extract → match → rules → guard → reply)
-    is wired in here once Task 4+ modules exist. For now we return a stub
-    response so the API layer and tests are green.
     """
-    # TODO: wire app.agent.pipeline.run(payload) in Task 4
+    from app.main import get_db
+    from app.agent.pipeline import run
+
+    conn = get_db()
+    result = run(payload, conn)
+
     return WebhookResponse(
-        status="received",
-        order_id=None,
-        trace_id="trace_stub",
-        reply_text="",
+        status=result.status,
+        order_id=result.order_id,
+        trace_id=result.trace_id,
+        reply_text=result.reply_text,
     )
 
 

@@ -373,6 +373,16 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470482197
+      },
+      {
+        "executionId": "03bc3da3-ec2d-4c08-871b-c48c8d6060db",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796491969856
+      },
+      {
+        "executionId": "03bc3da3-ec2d-4c08-871b-c48c8d6060db",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796492106234
       }
     ],
     "4.2 Create `app/agent/extract.py`: call `sie_client.classify_intent`; for order intents call `sie_client.extract_order`; persist detected language to `conversations.language`; route non-order intents to stub handler": [
@@ -380,6 +390,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470482257
+      },
+      {
+        "executionId": "03bc3da3-ec2d-4c08-871b-c48c8d6060db",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796492111807
       }
     ],
     "4.3 Create the initial `app/agent/pipeline.py` stub: get/create `conversations` row, call `perceive`, call `extract`, persist message, return `PipelineResult` with `trace_id`": [
@@ -387,6 +402,21 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470482316
+      },
+      {
+        "executionId": "03bc3da3-ec2d-4c08-871b-c48c8d6060db",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796492112623
+      },
+      {
+        "executionId": "6c746f7e-6408-4c3c-b5cd-f23670b8d39a",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796492322679
+      },
+      {
+        "executionId": "6c746f7e-6408-4c3c-b5cd-f23670b8d39a",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796492392881
       }
     ],
     "4.4 Write `tests/test_perceive.py` and `tests/test_extract.py`: each message type routes to correct SIE method, intent enum always valid (Property 4), extraction returns schema-conforming output (Property 5), non-order intent produces no order row (Property 6)": [
@@ -394,6 +424,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470482378
+      },
+      {
+        "executionId": "03bc3da3-ec2d-4c08-871b-c48c8d6060db",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796492117190
       }
     ],
     "4.5 Run `pytest tests/test_perceive.py tests/test_extract.py` and confirm all tests pass": [

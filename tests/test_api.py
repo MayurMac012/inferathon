@@ -2,7 +2,8 @@
 Task 3.7 -- API layer tests.
 
 Uses FastAPI's TestClient (httpx-based, synchronous).
-All tests use an in-memory SQLite database via app lifespan override.
+Each test function gets its own fresh in-memory SQLite database (scope="function")
+so duplicate message_id collisions between tests are impossible.
 
 Covers:
   - POST /webhook/whatsapp: 422 on malformed payload
@@ -17,6 +18,7 @@ from __future__ import annotations
 import os
 import sqlite3
 import sys
+import uuid
 from contextlib import asynccontextmanager
 from pathlib import Path
 from typing import AsyncIterator
@@ -28,17 +30,17 @@ PROJECT_ROOT = Path(__file__).parent.parent
 if str(PROJECT_ROOT) not in sys.path:
     sys.path.insert(0, str(PROJECT_ROOT))
 
-# ---------------------------------------------------------------------------
-# Build a test app that uses an in-memory DB instead of a file DB.
-# ---------------------------------------------------------------------------
-
 os.environ.setdefault("WHATSAPP_VERIFY_TOKEN", "test_token_123")
 os.environ.setdefault("SIE_MODE", "mock")
 os.environ.setdefault("WHATSAPP_MODE", "mock")
 
 
+# ---------------------------------------------------------------------------
+# Test app factory -- fresh in-memory DB per call
+# ---------------------------------------------------------------------------
+
 def _make_test_app():
-    """Create a fresh FastAPI app wired to an in-memory SQLite database."""
+    """Create a FastAPI app wired to a brand-new in-memory SQLite database."""
     from fastapi import FastAPI
     from app.db.schema import create_schema
     from app.api.webhook import router as webhook_router
@@ -63,7 +65,8 @@ def _make_test_app():
     return test_app
 
 
-@pytest.fixture(scope="module")
+# scope="function": each test gets an isolated DB, no shared state
+@pytest.fixture(scope="function")
 def client():
     with TestClient(_make_test_app()) as c:
         yield c
@@ -73,13 +76,22 @@ def client():
 # Helpers
 # ---------------------------------------------------------------------------
 
-VALID_PAYLOAD = {
-    "from": "+919876543210",
-    "message_id": "wamid_test_001",
-    "timestamp": 1700000000,
-    "type": "text",
-    "body": "Maggi 10 box chahiye",
-}
+def _unique_id() -> str:
+    """Generate a unique message_id so tests never collide."""
+    return f"wamid_{uuid.uuid4().hex[:12]}"
+
+
+def _valid_payload(**overrides) -> dict:
+    base = {
+        "from": "+919876543210",
+        "message_id": _unique_id(),
+        "timestamp": 1700000000,
+        "type": "text",
+        "body": "Maggi 10 box chahiye",
+    }
+    base.update(overrides)
+    return base
+
 
 VERIFY_TOKEN = "test_token_123"
 
@@ -90,7 +102,7 @@ VERIFY_TOKEN = "test_token_123"
 
 class TestWebhookPost:
     def test_valid_text_payload_returns_200(self, client: TestClient) -> None:
-        resp = client.post("/webhook/whatsapp", json=VALID_PAYLOAD)
+        resp = client.post("/webhook/whatsapp", json=_valid_payload())
         assert resp.status_code == 200
         body = resp.json()
         assert body["status"] == "received"
@@ -98,10 +110,9 @@ class TestWebhookPost:
         assert "reply_text" in body
 
     def test_missing_required_field_returns_422(self, client: TestClient) -> None:
-        # Missing 'type' field
         payload = {
             "from": "+919876543210",
-            "message_id": "wamid_test_002",
+            "message_id": _unique_id(),
             "timestamp": 1700000000,
             # type is missing
             "body": "some text",
@@ -110,13 +121,15 @@ class TestWebhookPost:
         assert resp.status_code == 422
 
     def test_invalid_type_enum_returns_422(self, client: TestClient) -> None:
-        payload = {**VALID_PAYLOAD, "type": "video", "message_id": "wamid_test_003"}
-        resp = client.post("/webhook/whatsapp", json=payload)
+        resp = client.post(
+            "/webhook/whatsapp",
+            json=_valid_payload(type="video"),
+        )
         assert resp.status_code == 422
 
     def test_missing_from_field_returns_422(self, client: TestClient) -> None:
         payload = {
-            "message_id": "wamid_test_004",
+            "message_id": _unique_id(),
             "timestamp": 1700000000,
             "type": "text",
             "body": "hi",
@@ -129,21 +142,23 @@ class TestWebhookPost:
         assert resp.status_code == 422
 
     def test_audio_payload_without_media_ref_returns_200(self, client: TestClient) -> None:
-        # media_ref is optional in the model; type=audio is valid even without it
-        payload = {
-            "from": "+919876543210",
-            "message_id": "wamid_test_005",
-            "timestamp": 1700000000,
-            "type": "audio",
-        }
+        payload = _valid_payload(type="audio")
         resp = client.post("/webhook/whatsapp", json=payload)
         assert resp.status_code == 200
 
     def test_response_schema_has_required_fields(self, client: TestClient) -> None:
-        resp = client.post("/webhook/whatsapp", json=VALID_PAYLOAD)
+        resp = client.post("/webhook/whatsapp", json=_valid_payload())
         body = resp.json()
-        for field in ("status", "trace_id", "reply_text"):
-            assert field in body, f"Missing field: {field}"
+        for field_name in ("status", "trace_id", "reply_text"):
+            assert field_name in body, f"Missing field: {field_name}"
+
+    def test_duplicate_message_id_returns_200_idempotently(self, client: TestClient) -> None:
+        """Redelivery of the same message_id must not crash -- returns 200 both times."""
+        payload = _valid_payload(message_id="wamid_idempotent_001")
+        resp1 = client.post("/webhook/whatsapp", json=payload)
+        resp2 = client.post("/webhook/whatsapp", json=payload)
+        assert resp1.status_code == 200
+        assert resp2.status_code == 200
 
 
 # ===========================================================================
