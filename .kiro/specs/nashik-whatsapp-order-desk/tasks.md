@@ -81,23 +81,23 @@ This plan implements the full Nashik Wholesale Kirana AI WhatsApp Order Desk in 
     _Requirements: 15.5_
 
 - [ ] 6. Deterministic Rules Engine
-  - [~] 6.1 Create `app/rules/stock.py`: `check_stock(order_items, conn)` — `qty_confirmed = min(requested, available)`, mark `OUT_OF_STOCK` when available is zero; return `StockResult` with updated items and explanation
+  - [x] 6.1 Create `app/rules/stock.py`: `check_stock(order_items, conn)` — `qty_confirmed = min(requested, available)`, mark `OUT_OF_STOCK` when available is zero; return `StockResult` with updated items and explanation
     _Requirements: 6.1, 6.2, 6.11, 6.12_
-  - [~] 6.2 Create `app/rules/scheme.py`: `apply_scheme(order_items, conn)` — query `type='scheme'` policies, evaluate `params_json` against confirmed quantities, pick highest qualifying `discount_pct` (respect `stackable`); return `SchemeResult` or no-scheme result
+  - [x] 6.2 Create `app/rules/scheme.py`: `apply_scheme(order_items, conn)` — query `type='scheme'` policies, evaluate `params_json` against confirmed quantities, pick highest qualifying `discount_pct` (respect `stackable`); return `SchemeResult` or no-scheme result
     _Requirements: 6.9, 6.10, 6.11, 6.12_
-  - [~] 6.3 Create `app/rules/credit.py`: `check_credit(buyer_id, net_total, conn)` — sum unpaid ledger, check overdue entries (> 30 days), compare outstanding + net_total vs credit_limit; return `CreditResult`
+  - [x] 6.3 Create `app/rules/credit.py`: `check_credit(buyer_id, net_total, conn)` — sum unpaid ledger, check overdue entries (> 30 days), compare outstanding + net_total vs credit_limit; return `CreditResult`
     _Requirements: 6.3, 6.4, 6.5, 6.11, 6.12_
-  - [~] 6.4 Create `app/rules/mov.py`: `check_mov(route_id, net_total, conn)` — query MOV policy, return `REJECTED` if net_total < MOV
+  - [x] 6.4 Create `app/rules/mov.py`: `check_mov(route_id, net_total, conn)` — query MOV policy, return `REJECTED` if net_total < MOV
     _Requirements: 6.6, 6.11, 6.12_
-  - [~] 6.5 Create `app/rules/route.py`: `check_route(route_id, delivery_date, conn)` — validate delivery_date against allowed weekdays from route policy
+  - [x] 6.5 Create `app/rules/route.py`: `check_route(route_id, delivery_date, conn)` — validate delivery_date against allowed weekdays from route policy
     _Requirements: 6.7, 6.11, 6.12_
-  - [~] 6.6 Create `app/rules/threshold.py`: `check_threshold(route_id, net_total, conn)` — return `PENDING_APPROVAL / EXCEEDS_APPROVAL_THRESHOLD` if net_total exceeds threshold policy
+  - [x] 6.6 Create `app/rules/threshold.py`: `check_threshold(route_id, net_total, conn)` — return `PENDING_APPROVAL / EXCEEDS_APPROVAL_THRESHOLD` if net_total exceeds threshold policy
     _Requirements: 6.8, 6.11, 6.12_
-  - [~] 6.7 Create `app/rules/escalation.py`: `should_escalate(rule_results)` — aggregate all `PENDING_APPROVAL` outcomes into one escalation decision
+  - [x] 6.7 Create `app/rules/escalation.py`: `should_escalate(rule_results)` — aggregate all `PENDING_APPROVAL` outcomes into one escalation decision
     _Requirements: 6.11, 6.12_
-  - [~] 6.8 Integrate rules into `pipeline.py` in order: `check_stock → apply_scheme → check_credit → check_mov → check_route → check_threshold → should_escalate`; write outcomes to `orders` row and trace
+  - [x] 6.8 Integrate rules into `pipeline.py` in order: `check_stock → apply_scheme → check_credit → check_mov → check_route → check_threshold → should_escalate`; write outcomes to `orders` row and trace
     _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 6.11, 6.12, 9.3_
-  - [~] 6.9 Write `tests/test_rules.py` covering every boundary condition and Properties 10–15: partial fill qty, zero stock, balance sum exact, overdue at 30 vs 31 days, credit limit boundary, MOV boundary, scheme trigger at exact quantity and one below, threshold boundary
+  - [x] 6.9 Write `tests/test_rules.py` covering every boundary condition and Properties 10–15: partial fill qty, zero stock, balance sum exact, overdue at 30 vs 31 days, credit limit boundary, MOV boundary, scheme trigger at exact quantity and one below, threshold boundary
     _Requirements: 15.3_
   - [~] 6.10 Run `pytest tests/test_rules.py` and confirm all tests pass
     _Requirements: 15.5_

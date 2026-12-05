@@ -495,6 +495,16 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470482923
+      },
+      {
+        "executionId": "45651457-f6ed-4280-b74e-215a2284531f",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796493903133
+      },
+      {
+        "executionId": "45651457-f6ed-4280-b74e-215a2284531f",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796494491209
       }
     ],
     "6.2 Create `app/rules/scheme.py`: `apply_scheme(order_items, conn)` — query `type='scheme'` policies, evaluate `params_json` against confirmed quantities, pick highest qualifying `discount_pct` (respect `stackable`); return `SchemeResult` or no-scheme result": [
@@ -502,6 +512,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470482987
+      },
+      {
+        "executionId": "45651457-f6ed-4280-b74e-215a2284531f",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796494496085
       }
     ],
     "6.3 Create `app/rules/credit.py`: `check_credit(buyer_id, net_total, conn)` — sum unpaid ledger, check overdue entries (> 30 days), compare outstanding + net_total vs credit_limit; return `CreditResult`": [
@@ -509,6 +524,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470483046
+      },
+      {
+        "executionId": "45651457-f6ed-4280-b74e-215a2284531f",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796494496916
       }
     ],
     "6.4 Create `app/rules/mov.py`: `check_mov(route_id, net_total, conn)` — query MOV policy, return `REJECTED` if net_total < MOV": [
@@ -516,6 +536,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470483104
+      },
+      {
+        "executionId": "45651457-f6ed-4280-b74e-215a2284531f",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796494501029
       }
     ],
     "6.5 Create `app/rules/route.py`: `check_route(route_id, delivery_date, conn)` — validate delivery_date against allowed weekdays from route policy": [
@@ -523,6 +548,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470483162
+      },
+      {
+        "executionId": "45651457-f6ed-4280-b74e-215a2284531f",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796494501417
       }
     ],
     "6.6 Create `app/rules/threshold.py`: `check_threshold(route_id, net_total, conn)` — return `PENDING_APPROVAL / EXCEEDS_APPROVAL_THRESHOLD` if net_total exceeds threshold policy": [
@@ -530,6 +560,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470483218
+      },
+      {
+        "executionId": "45651457-f6ed-4280-b74e-215a2284531f",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796494505796
       }
     ],
     "6.7 Create `app/rules/escalation.py`: `should_escalate(rule_results)` — aggregate all `PENDING_APPROVAL` outcomes into one escalation decision": [
@@ -537,6 +572,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470483278
+      },
+      {
+        "executionId": "45651457-f6ed-4280-b74e-215a2284531f",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796494506192
       }
     ],
     "6.8 Integrate rules into `pipeline.py` in order: `check_stock → apply_scheme → check_credit → check_mov → check_route → check_threshold → should_escalate`; write outcomes to `orders` row and trace": [
@@ -544,6 +584,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470483338
+      },
+      {
+        "executionId": "45651457-f6ed-4280-b74e-215a2284531f",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796494511196
       }
     ],
     "6.9 Write `tests/test_rules.py` covering every boundary condition and Properties 10–15: partial fill qty, zero stock, balance sum exact, overdue at 30 vs 31 days, credit limit boundary, MOV boundary, scheme trigger at exact quantity and one below, threshold boundary": [
@@ -551,6 +596,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470483403
+      },
+      {
+        "executionId": "45651457-f6ed-4280-b74e-215a2284531f",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796494512447
       }
     ],
     "6.10 Run `pytest tests/test_rules.py` and confirm all tests pass": [

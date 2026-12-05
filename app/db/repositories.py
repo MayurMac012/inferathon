@@ -4,7 +4,7 @@ Task 2.3 -- Parameterised sqlite3 data-access functions.
 Every function takes an explicit sqlite3.Connection argument so callers
 control transaction boundaries and tests can pass an in-memory connection.
 
-The 12 required operations are implemented here:
+The 12 required operations plus helpers:
   1.  get_or_create_conversation
   2.  save_message
   3.  save_order
@@ -17,6 +17,8 @@ The 12 required operations are implemented here:
   10. save_approval
   11. get_approval
   12. update_approval
+  +.  get_or_create_buyer_stub  (pipeline helper)
+  +.  update_order              (rules integration helper)
 """
 
 from __future__ import annotations
@@ -58,9 +60,6 @@ def get_or_create_conversation(
     buyer_phone: str,
     language: str = "hinglish",
 ) -> dict[str, Any]:
-    """
-    Return the conversation row for *buyer_phone*, creating it if absent.
-    """
     conn.row_factory = sqlite3.Row
     cur = conn.execute(
         "SELECT * FROM conversations WHERE buyer_phone = ?", (buyer_phone,)
@@ -71,10 +70,7 @@ def get_or_create_conversation(
 
     conv_id = _new_id()
     conn.execute(
-        """
-        INSERT INTO conversations (id, buyer_phone, language, updated_at)
-        VALUES (?, ?, ?, ?)
-        """,
+        "INSERT INTO conversations (id, buyer_phone, language, updated_at) VALUES (?, ?, ?, ?)",
         (conv_id, buyer_phone, language, _now()),
     )
     conn.commit()
@@ -97,7 +93,6 @@ def save_message(
     media_ref: str | None = None,
     raw_payload: str | None = None,
 ) -> dict[str, Any]:
-    """Insert a message row and return it."""
     row_id = _new_id()
     created_at = _now()
     conn.row_factory = sqlite3.Row
@@ -133,7 +128,6 @@ def save_order(
     result_json: str | None = None,
     order_id: str | None = None,
 ) -> dict[str, Any]:
-    """Insert or replace an order row and return it."""
     row_id = order_id or _new_id()
     now = _now()
     conn.row_factory = sqlite3.Row
@@ -162,12 +156,6 @@ def save_order_items(
     order_id: str,
     items: list[dict[str, Any]],
 ) -> list[dict[str, Any]]:
-    """
-    Insert a list of order-item dicts and return all rows for *order_id*.
-
-    Each dict may contain: raw_name, sku_id, qty_requested, qty_confirmed,
-    unit, pack_size, confidence, match_decision, status.
-    """
     conn.row_factory = sqlite3.Row
     for item in items:
         conn.execute(
@@ -178,8 +166,7 @@ def save_order_items(
             VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)
             """,
             (
-                _new_id(),
-                order_id,
+                _new_id(), order_id,
                 item.get("raw_name", ""),
                 item.get("sku_id"),
                 item.get("qty_requested", 0.0),
@@ -207,15 +194,11 @@ def save_trace(
     order_id: str | None = None,
     trace_json: str = "{}",
 ) -> dict[str, Any]:
-    """Insert an agent_traces row and return it."""
     row_id = _new_id()
     created_at = _now()
     conn.row_factory = sqlite3.Row
     conn.execute(
-        """
-        INSERT INTO agent_traces (id, message_id, order_id, trace_json, created_at)
-        VALUES (?, ?, ?, ?, ?)
-        """,
+        "INSERT INTO agent_traces (id, message_id, order_id, trace_json, created_at) VALUES (?, ?, ?, ?, ?)",
         (row_id, message_id, order_id, trace_json, created_at),
     )
     conn.commit()
@@ -228,43 +211,9 @@ def save_trace(
 # ---------------------------------------------------------------------------
 
 def get_buyer(conn: sqlite3.Connection, buyer_id: str) -> dict[str, Any] | None:
-    """Return the buyers row for *buyer_id*, or None if not found."""
     conn.row_factory = sqlite3.Row
     cur = conn.execute("SELECT * FROM buyers WHERE id = ?", (buyer_id,))
     return _row_to_dict(cur.fetchone())
-
-
-def get_buyer_by_phone(conn: sqlite3.Connection, phone: str) -> dict[str, Any] | None:
-    """Return the buyers row for *phone*, or None if not found."""
-    conn.row_factory = sqlite3.Row
-    cur = conn.execute("SELECT * FROM buyers WHERE phone = ?", (phone,))
-    return _row_to_dict(cur.fetchone())
-
-
-def get_or_create_buyer_stub(
-    conn: sqlite3.Connection,
-    phone: str,
-) -> dict[str, Any]:
-    """
-    Return the buyer row for *phone*, creating a stub row if absent.
-    The stub uses route_id='nashik_city' and credit_limit=0.0.
-    """
-    existing = get_buyer_by_phone(conn, phone)
-    if existing is not None:
-        return existing
-
-    buyer_id = _new_id()
-    conn.row_factory = sqlite3.Row
-    conn.execute(
-        """
-        INSERT INTO buyers (id, name, phone, route_id, credit_limit)
-        VALUES (?, 'Unknown', ?, 'nashik_city', 0.0)
-        """,
-        (buyer_id, phone),
-    )
-    conn.commit()
-    cur = conn.execute("SELECT * FROM buyers WHERE id = ?", (buyer_id,))
-    return _row_to_dict(cur.fetchone())  # type: ignore[return-value]
 
 
 # ---------------------------------------------------------------------------
@@ -272,7 +221,6 @@ def get_or_create_buyer_stub(
 # ---------------------------------------------------------------------------
 
 def get_stock(conn: sqlite3.Connection, sku_id: str) -> dict[str, Any] | None:
-    """Return the stock row for *sku_id*, or None if not found."""
     conn.row_factory = sqlite3.Row
     cur = conn.execute("SELECT * FROM stock WHERE sku_id = ?", (sku_id,))
     return _row_to_dict(cur.fetchone())
@@ -282,15 +230,10 @@ def get_stock(conn: sqlite3.Connection, sku_id: str) -> dict[str, Any] | None:
 # 8. get_credit_ledger
 # ---------------------------------------------------------------------------
 
-def get_credit_ledger(
-    conn: sqlite3.Connection,
-    buyer_id: str,
-) -> list[dict[str, Any]]:
-    """Return all credit_ledger rows for *buyer_id*, newest first."""
+def get_credit_ledger(conn: sqlite3.Connection, buyer_id: str) -> list[dict[str, Any]]:
     conn.row_factory = sqlite3.Row
     cur = conn.execute(
-        "SELECT * FROM credit_ledger WHERE buyer_id = ? ORDER BY due_date DESC",
-        (buyer_id,),
+        "SELECT * FROM credit_ledger WHERE buyer_id = ? ORDER BY due_date DESC", (buyer_id,)
     )
     return _rows_to_dicts(cur.fetchall())
 
@@ -305,11 +248,6 @@ def get_policies(
     type_: str | None = None,
     active_only: bool = True,
 ) -> list[dict[str, Any]]:
-    """
-    Return policy rows for *route_id*.
-    Pass type_='scheme' etc. to filter by type.
-    active_only=True (default) excludes inactive rows.
-    """
     conn.row_factory = sqlite3.Row
     sql = "SELECT * FROM policies WHERE route_id = ?"
     params: list[Any] = [route_id]
@@ -335,16 +273,11 @@ def save_approval(
     snapshot_json: str | None = None,
     approval_id: str | None = None,
 ) -> dict[str, Any]:
-    """Insert an approvals row and return it."""
     row_id = approval_id or _new_id()
     created_at = _now()
     conn.row_factory = sqlite3.Row
     conn.execute(
-        """
-        INSERT INTO approvals
-            (id, order_id, token, reason, snapshot_json, created_at)
-        VALUES (?, ?, ?, ?, ?, ?)
-        """,
+        "INSERT INTO approvals (id, order_id, token, reason, snapshot_json, created_at) VALUES (?, ?, ?, ?, ?, ?)",
         (row_id, order_id, token, reason, snapshot_json, created_at),
     )
     conn.commit()
@@ -356,11 +289,7 @@ def save_approval(
 # 11. get_approval
 # ---------------------------------------------------------------------------
 
-def get_approval(
-    conn: sqlite3.Connection,
-    approval_id: str,
-) -> dict[str, Any] | None:
-    """Return an approvals row by its primary key, or None."""
+def get_approval(conn: sqlite3.Connection, approval_id: str) -> dict[str, Any] | None:
     conn.row_factory = sqlite3.Row
     cur = conn.execute("SELECT * FROM approvals WHERE id = ?", (approval_id,))
     return _row_to_dict(cur.fetchone())
@@ -377,10 +306,6 @@ def update_approval(
     decided_by: str,
     decided_at: str | None = None,
 ) -> dict[str, Any] | None:
-    """
-    Set decided_by and decided_at on an approval row.
-    Returns the updated row, or None if the row does not exist.
-    """
     at = decided_at or _now()
     conn.row_factory = sqlite3.Row
     conn.execute(
@@ -390,3 +315,103 @@ def update_approval(
     conn.commit()
     cur = conn.execute("SELECT * FROM approvals WHERE id = ?", (approval_id,))
     return _row_to_dict(cur.fetchone())
+
+
+# ---------------------------------------------------------------------------
+# +. get_or_create_buyer_stub  (pipeline helper)
+# ---------------------------------------------------------------------------
+
+def get_or_create_buyer_stub(
+    conn: sqlite3.Connection,
+    buyer_phone: str,
+) -> dict[str, Any]:
+    """
+    Return the buyer record for buyer_phone (looked up via conversations),
+    or create a stub buyers row for unknown phones.
+
+    Stub buyers get zero credit_limit and route 'unknown', requiring owner
+    approval for their first order.
+    """
+    conn.row_factory = sqlite3.Row
+
+    # Try to find buyer by phone via conversations -> we store phone in buyers.phone
+    row = conn.execute(
+        "SELECT * FROM buyers WHERE phone = ?", (buyer_phone,)
+    ).fetchone()
+    if row is not None:
+        return dict(row)
+
+    # Create stub buyer
+    buyer_id = _new_id()
+    now = _now()
+    conn.execute(
+        "INSERT INTO buyers (id, name, phone, route_id, credit_limit, created_at) VALUES (?, ?, ?, ?, ?, ?)",
+        (buyer_id, f"Unknown ({buyer_phone})", buyer_phone, "unknown", 0.0, now),
+    )
+    conn.commit()
+    row = conn.execute("SELECT * FROM buyers WHERE id = ?", (buyer_id,)).fetchone()
+    return dict(row)
+
+
+# ---------------------------------------------------------------------------
+# +. update_order  (rules integration helper)
+# ---------------------------------------------------------------------------
+
+def update_order(
+    conn: sqlite3.Connection,
+    order_id: str,
+    *,
+    status: str | None = None,
+    gross_total: float | None = None,
+    discount_amount: float | None = None,
+    net_total: float | None = None,
+    scheme_name: str | None = None,
+    result_json: str | None = None,
+) -> dict[str, Any] | None:
+    """Update selected fields on an orders row."""
+    conn.row_factory = sqlite3.Row
+    sets = ["updated_at = ?"]
+    params: list[Any] = [_now()]
+
+    if status is not None:
+        sets.append("status = ?")
+        params.append(status)
+    if gross_total is not None:
+        sets.append("gross_total = ?")
+        params.append(gross_total)
+    if discount_amount is not None:
+        sets.append("discount_amount = ?")
+        params.append(discount_amount)
+    if net_total is not None:
+        sets.append("net_total = ?")
+        params.append(net_total)
+    if scheme_name is not None:
+        sets.append("scheme_name = ?")
+        params.append(scheme_name)
+    if result_json is not None:
+        sets.append("result_json = ?")
+        params.append(result_json)
+
+    params.append(order_id)
+    conn.execute(f"UPDATE orders SET {', '.join(sets)} WHERE id = ?", params)
+    conn.commit()
+    cur = conn.execute("SELECT * FROM orders WHERE id = ?", (order_id,))
+    return _row_to_dict(cur.fetchone())
+
+
+# ---------------------------------------------------------------------------
+# +. update_order_item_qty  (rules integration helper)
+# ---------------------------------------------------------------------------
+
+def update_order_item_qty(
+    conn: sqlite3.Connection,
+    item_id: str,
+    qty_confirmed: float,
+    status: str,
+) -> None:
+    """Update qty_confirmed and status on a single order_items row."""
+    conn.execute(
+        "UPDATE order_items SET qty_confirmed = ?, status = ? WHERE id = ?",
+        (qty_confirmed, status, item_id),
+    )
+    conn.commit()
