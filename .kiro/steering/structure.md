@@ -1,8 +1,11 @@
-# Repository Layout
-- `app/api/` - FastAPI routes (`/webhook/whatsapp`, `/simulator/send`, `/health`)
-- `app/agent/` - Agent orchestrator, tool definitions, and reasoning trace logger
-- `app/services/sie_client.py` - Thin client for SIE encode, score, extract, and generate
-- `app/services/whatsapp.py` - Adapter pattern (`MockWhatsAppAdapter` + `MetaWhatsAppAdapter`)
-- `app/data/` - Sample Indian SMB catalog, policies, and seed SQLite DB
-- `web/` - WhatsApp chat simulator + live agent decision/SIE trace panel
-- `tests/` - Pytest unit and integration tests
+# Project Layout
+- `app/main.py` - FastAPI app entrypoint
+- `app/api/` - `POST /webhook/whatsapp`, `GET /orders/{id}`, owner approval & simulator routes
+- `app/services/sie_client.py` - Unified SIE wrapper (live + mock mode)
+- `app/services/whatsapp.py` - Swappable `MockWhatsAppAdapter` / `MetaWhatsAppAdapter`
+- `app/agent/` - Pipeline: detect language -> perceive (SIE) -> extract -> retrieve/rerank -> rules -> guard -> reply
+- `app/rules/` - Deterministic stock, credit, policy, and escalation checks
+- `app/db/` - SQLite schema (11 tables) and repositories
+- `scripts/seed.py` & `scripts/demo.py` - 60 FMCG SKUs, 15-20 Nashik retailers, media fixtures in `seed/media/`
+- `web/` - WhatsApp simulator UI + reasoning trace panel + owner approval tab
+- `tests/` - 10 E2E webhook tests + unit tests for `sie_client` and decision rules

@@ -1,5 +1,5 @@
-# Product Context: Infer-a-thon Business Track
-- Track: Agentic Businesses in India (WhatsApp-first SMB workflow).
-- Core Goal: Demonstrate an autonomous agent that handles real Indian business messages (English/Hinglish, messy order/support texts, catalog/policy lookups) end to end.
-- Hackathon Priority: Agent reasoning, multi-step SIE usage, and a working demo UI matter more than live Meta production onboarding.
-- WhatsApp Interface: Support a clean WhatsApp Business webhook schema (`POST /webhook/whatsapp`) paired with a local WhatsApp Chat Simulator UI so judges can test live flows without external credentials.
+# Product: Nashik Wholesale Kirana AI WhatsApp Order Desk (Infer-a-thon Track 1)
+- Target: FMCG wholesale distributor in Nashik, Maharashtra (Maggi, atta, oil, biscuits, detergents).
+- Languages: Hinglish (Roman Hindi + English), Marathi, and English. Preserve buyer's exact language and script register in replies.
+- Core Safety Rule: NEVER guess on low-confidence SKUs, NEVER auto-commit money. Any order confirmation, quote, or credit exception stays `PENDING_APPROVAL` until owner approval.
+- Proof Surface: Single-page WhatsApp simulator UI + live side-by-side reasoning trace panel + 5-case demo runner + 10-case pytest suite.

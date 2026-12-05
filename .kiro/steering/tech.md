@@ -1,10 +1,12 @@
-# Technical Rules & SIE Usage
-- Backend: Python 3.12 + FastAPI inside a local `.venv` virtual environment.
-- Frontend / Demo UI: Next.js or lightweight React/HTML simulator for live WhatsApp thread testing and agent trace inspection.
-- SIE Integration (Required): Use Superlinked Inference Engine (`sie-sdk` or HTTP client) for at least 3 primitives:
-  1. `extract`: Pull structured entities (customer intent, SKU/item names, quantities, dates, amounts) from unstructured WhatsApp messages.
-  2. `encode`: Generate embeddings for catalog items, FAQs, and past order context.
-  3. `score`: Rerank top retrieval candidates with a multilingual reranker (e.g., `BAAI/bge-reranker-v2-m3`) before the agent replies.
-  4. `generate`: Optional small-model generation for fast replies or routing.
-- Architecture Rule: Keep all SIE calls behind a single `app/services/sie_client.py` wrapper with retry logic and structured logging.
-- Testing: Write `pytest` tests for the webhook parser, SIE client wrapper (with mocked fixtures), and agent state transitions. Run `pytest` before marking any task complete.
+# Tech Stack & Superlinked SIE Rules
+- Python 3.11+ inside `.venv`, FastAPI, SQLite, pytest, Jinja2/HTMX or lightweight React for `web/`.
+- Install official SDK: `pip install sie-sdk` (`SIEClient` / `SIEAsyncClient`).
+- All SIE calls MUST go through `app/services/sie_client.py` with retries, timeouts, and `SIE_MODE=mock|live` toggle so pytest runs offline.
+- Map wrapper methods to SIE's four real primitives:
+  - `encode(...)` -> dense/sparse embeddings for catalog & policies (e.g., `BAAI/bge-m3`).
+  - `score(...)` -> rerank top-k SKU candidates before matching decisions.
+  - `extract(...)` -> entity/field extraction (e.g., `urchade/gliner_multi-v2.1`), intent classification (`GLiNER2.5 Decide`), and OCR/document-to-markdown via `ImageInput` / `DocumentInput` (e.g., `LightOnOCR` / `GLM-OCR` / docling parser).
+  - `generate(...)` -> guardrails (`qwen3guard-gen-4b` / `granite-guardian-2b`) before EVERY outgoing message, plus reply drafting/translation.
+  - `transcribe(...)` -> SIE speech-to-text model (verify exact Serverless model ID in Task 1 and log it in README).
+- Decision rules (stock, credit > 30 days overdue, MOV, schemes, delivery routes) MUST be deterministic Python code + policy docs, never prompt-only.
+- Run `pytest` after every completed task before moving on.
