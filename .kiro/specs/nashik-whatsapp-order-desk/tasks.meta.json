@@ -1,0 +1,563 @@
+{
+  "pbtResults": {},
+  "executionHistory": {
+    "1.1 Create `scripts/check_sie_models.py`: instantiate `SIEClient` from env vars, call `client.list_models()`, print availability table, write `sie_models_verified.json` with confirmed model ID per pipeline role": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470480805
+      },
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470494285
+      }
+    ],
+    "1.2 Create `app/config.py` with `ModelConfig` dataclass loading model IDs in precedence order: env var → `sie_models_verified.json` → hard-coded fallback constant": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470480928
+      },
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470499901
+      }
+    ],
+    "1.3 Create `app/services/sie_client.py` with all nine wrapper methods (`transcribe`, `parse_image`, `parse_document`, `classify_intent`, `extract_order`, `encode`, `rerank`, `generate_reply`, `guard`), live mode via `sie_sdk.SIEClient`, and `tenacity` retry (3 attempts, 1 s initial delay, exponential backoff) on 503/429": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470481015
+      },
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470504417
+      }
+    ],
+    "1.4 Implement mock mode in `SIEClient`: when `SIE_MODE=mock` intercept all calls with fixtures from `tests/fixtures/sie_mocks.py` keyed by `(method_name, input_hash)`; never instantiate the SDK or open any socket": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470481087
+      },
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470508642
+      }
+    ],
+    "1.5 Write `tests/fixtures/sie_mocks.py` with deterministic responses covering all nine methods and all 10 E2E test scenarios": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470481150
+      },
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470512295
+      }
+    ],
+    "1.6 Write `tests/test_sie_client.py`: mock-mode interception for all nine methods, retry fires `n+1` times for `n < 3` failures, raises after 3 failures (Property 18), timeout propagation, each wrapper passes correct model ID from `ModelConfig`": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470481212
+      },
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470518847
+      }
+    ],
+    "1.7 Update `README.md` with verified model IDs under a \"SIE Models\" table (role, env var, default model ID, SIE primitive)": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470481278
+      },
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470525008
+      }
+    ],
+    "1.8 Run `pytest tests/test_sie_client.py` and confirm all tests pass": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470481338
+      },
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470529675
+      }
+    ],
+    "2.1 Create `app/db/schema.py` with all 11 `CREATE TABLE IF NOT EXISTS` DDL statements; include `state TEXT NOT NULL DEFAULT 'IDLE'` and `context_json TEXT` on `conversations`; add all FK constraints; run `PRAGMA foreign_keys = ON`": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470481408
+      }
+    ],
+    "2.2 Add indexes: `messages(conversation_id)`, `messages(message_id)`, `orders(buyer_id, status)`, `credit_ledger(buyer_id, paid_at)`, `order_items(order_id)`, `approvals(order_id)`, `agent_traces(message_id)`": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470481472
+      }
+    ],
+    "2.3 Create `app/db/repositories.py` with parameterised `sqlite3` data-access functions for all 12 operations (get_or_create_conversation, save_message, save_order, save_order_items, save_trace, get_buyer, get_stock, get_credit_ledger, get_policies, save_approval, get_approval, update_approval); each accepts an explicit `conn` argument": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470481531
+      }
+    ],
+    "2.4 Write `tests/test_db.py` using in-memory SQLite: verify schema creation, FK enforcement, and each repository function round-trips correctly": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470481594
+      }
+    ],
+    "2.5 Run `pytest tests/test_db.py` and confirm all tests pass": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470481657
+      }
+    ],
+    "3.1 Create `app/main.py`: run DDL at startup, load `ModelConfig`, mount routers, serve `web/` as static files": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470481719
+      }
+    ],
+    "3.2 Create `app/api/webhook.py`: `POST /webhook/whatsapp` accepting `WhatsAppPayload` (Pydantic, `from` aliased to `from_`), returning `WebhookResponse`; HTTP 422 on malformed payload": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470481780
+      }
+    ],
+    "3.3 Implement `GET /webhook/whatsapp` with `Query(alias=\"hub.mode\")`, `Query(alias=\"hub.verify_token\")`, `Query(alias=\"hub.challenge\")`; return HTTP 200 + challenge on valid token, HTTP 403 otherwise": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470481838
+      }
+    ],
+    "3.4 Create `app/api/orders.py`: `GET /orders/{order_id}` (full `OrderDetail`), `GET /orders` (paginated, filters by `buyer_id`/`status`), `GET /traces/{trace_id}`": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470481897
+      }
+    ],
+    "3.5 Create `app/api/approvals.py`: `GET /approvals`, `POST /approvals/{id}/approve`, `POST /approvals/{id}/reject`": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470481955
+      }
+    ],
+    "3.6 Create `app/services/whatsapp.py` with `MockWhatsAppAdapter` (stores outgoing message in DB) and `MetaWhatsAppAdapter` (calls Meta Cloud API); select via `WHATSAPP_MODE` env var": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470482019
+      }
+    ],
+    "3.7 Write `tests/test_api.py`: 422 on bad payload, 200+challenge for valid verify token, 403 for invalid token, 403 for wrong hub.mode": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470482079
+      }
+    ],
+    "3.8 Run `pytest tests/test_api.py` and confirm all tests pass": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470482135
+      }
+    ],
+    "4.1 Create `app/agent/perceive.py`: dispatch to `sie_client.transcribe` / `parse_image` / `parse_document` by message type; return `PerceptionResult(text, model_used, raw_output)`; store perceived text in `messages.body`": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470482197
+      }
+    ],
+    "4.2 Create `app/agent/extract.py`: call `sie_client.classify_intent`; for order intents call `sie_client.extract_order`; persist detected language to `conversations.language`; route non-order intents to stub handler": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470482257
+      }
+    ],
+    "4.3 Create the initial `app/agent/pipeline.py` stub: get/create `conversations` row, call `perceive`, call `extract`, persist message, return `PipelineResult` with `trace_id`": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470482316
+      }
+    ],
+    "4.4 Write `tests/test_perceive.py` and `tests/test_extract.py`: each message type routes to correct SIE method, intent enum always valid (Property 4), extraction returns schema-conforming output (Property 5), non-order intent produces no order row (Property 6)": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470482378
+      }
+    ],
+    "4.5 Run `pytest tests/test_perceive.py tests/test_extract.py` and confirm all tests pass": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470482437
+      }
+    ],
+    "5.1 Create `app/agent/indexer.py`: load `catalog` rows (tagged `row_type=\"catalog\"`) and `policies` rows of type `scheme`/`route` (tagged `row_type=\"policy\"`); build document strings; call `sie_client.encode` in a single batch; store `(N×D float32)` matrix and `(row_type, row_id)` list in module-level `CatalogIndex`": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470482498
+      }
+    ],
+    "5.2 Implement `CatalogIndex.retrieve(query_text, top_k, row_type)`: `sie_client.encode` on query, pre-normalised cosine similarity, filter by `row_type` before `argsort`, return top-k entries": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470482560
+      }
+    ],
+    "5.3 Create `app/agent/match.py`: per-item loop calling `retrieve(raw_name, 20, \"catalog\")` then `sie_client.rerank` then threshold logic; return `MatchResult(decision, sku_id, confidence, candidates_with_scores)`": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470482623
+      }
+    ],
+    "5.4 Integrate matching into `pipeline.py`: populate `order_items` rows; set `conversations.state = 'CLARIFYING'` and store options in `context_json` when any item is `ambiguous`": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470482683
+      }
+    ],
+    "5.5 Write `tests/test_match.py`: retrieval ≤ 20 results (Property 7), `row_type` filter isolates catalog from policy, reranker sorted descending (Property 8), `no_match` never commits SKU (Property 9), `ambiguous` triggers `CLARIFYING` state, `matched` at ≥ 0.85 commits correct SKU": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470482743
+      }
+    ],
+    "5.6 Run `pytest tests/test_match.py` and confirm all tests pass": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470482810
+      }
+    ],
+    "6.1 Create `app/rules/stock.py`: `check_stock(order_items, conn)` — `qty_confirmed = min(requested, available)`, mark `OUT_OF_STOCK` when available is zero; return `StockResult` with updated items and explanation": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470482923
+      }
+    ],
+    "6.2 Create `app/rules/scheme.py`: `apply_scheme(order_items, conn)` — query `type='scheme'` policies, evaluate `params_json` against confirmed quantities, pick highest qualifying `discount_pct` (respect `stackable`); return `SchemeResult` or no-scheme result": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470482987
+      }
+    ],
+    "6.3 Create `app/rules/credit.py`: `check_credit(buyer_id, net_total, conn)` — sum unpaid ledger, check overdue entries (> 30 days), compare outstanding + net_total vs credit_limit; return `CreditResult`": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470483046
+      }
+    ],
+    "6.4 Create `app/rules/mov.py`: `check_mov(route_id, net_total, conn)` — query MOV policy, return `REJECTED` if net_total < MOV": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470483104
+      }
+    ],
+    "6.5 Create `app/rules/route.py`: `check_route(route_id, delivery_date, conn)` — validate delivery_date against allowed weekdays from route policy": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470483162
+      }
+    ],
+    "6.6 Create `app/rules/threshold.py`: `check_threshold(route_id, net_total, conn)` — return `PENDING_APPROVAL / EXCEEDS_APPROVAL_THRESHOLD` if net_total exceeds threshold policy": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470483218
+      }
+    ],
+    "6.7 Create `app/rules/escalation.py`: `should_escalate(rule_results)` — aggregate all `PENDING_APPROVAL` outcomes into one escalation decision": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470483278
+      }
+    ],
+    "6.8 Integrate rules into `pipeline.py` in order: `check_stock → apply_scheme → check_credit → check_mov → check_route → check_threshold → should_escalate`; write outcomes to `orders` row and trace": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470483338
+      }
+    ],
+    "6.9 Write `tests/test_rules.py` covering every boundary condition and Properties 10–15: partial fill qty, zero stock, balance sum exact, overdue at 30 vs 31 days, credit limit boundary, MOV boundary, scheme trigger at exact quantity and one below, threshold boundary": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470483403
+      }
+    ],
+    "6.10 Run `pytest tests/test_rules.py` and confirm all tests pass": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470483480
+      }
+    ],
+    "7.1 Create `app/agent/reply.py`: `compose_reply(pipeline_state, language, conn)` — build draft string; call `sie_client.generate_reply` for Hinglish/Marathi; call `sie_client.guard` before sending; on `UNSAFE` verdict substitute neutral fallback and log violation to `agent_traces`": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470483541
+      }
+    ],
+    "7.2 Implement multi-turn routing in `pipeline.py`: on `CLARIFYING` state parse buyer selection → resolve item → continue from rules; on `DRAFT` state detect confirmation tokens (`yes`, `haan`, `ho`, `confirm`) → transition to `PENDING_APPROVAL`; detect edit commands → update existing order": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470483599
+      }
+    ],
+    "7.3 Implement approval handlers in `app/api/approvals.py`: approve → `CONFIRMED`, decrement stock, guard-checked buyer reply; reject → `REJECTED`, guard-checked cancellation reply": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470483660
+      }
+    ],
+    "7.4 Write `tests/test_reply.py`: SAFE guard sends draft (Property 16 safe path), UNSAFE guard sends fallback not draft (Property 16), Hinglish reply stays Roman, Marathi triggers `generate_reply`, confirmation token transitions to `PENDING_APPROVAL`": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470483718
+      }
+    ],
+    "7.5 Run `pytest tests/test_reply.py` and confirm all tests pass": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470483779
+      }
+    ],
+    "8.1 Complete `GET /orders/{order_id}` to return all `OrderDetail` fields including `scheme_applied`, `rule_checks` list, `unmatched_items`, and `trace_id`": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470483846
+      }
+    ],
+    "8.2 Complete `GET /orders` with `buyer_id`/`status` filters and offset pagination (default page size 20)": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470483911
+      }
+    ],
+    "8.3 Complete `GET /traces/{trace_id}` returning full `ReasoningTrace` JSON from `agent_traces.trace_json`": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470483974
+      }
+    ],
+    "8.4 Ensure `pipeline.py` writes a complete `ReasoningTrace` after each message covering: perception, language, intent, extraction, matches with scores, scheme, rule checks, guard verdict, reply text": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470484043
+      }
+    ],
+    "8.5 Write `tests/test_orders_api.py`: `GET /orders/{id}` has all required fields (Property 17), `GET /orders` filters correctly, `GET /traces/{id}` returns non-empty trace": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470484110
+      }
+    ],
+    "8.6 Run `pytest tests/test_orders_api.py` and confirm all tests pass": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470484172
+      }
+    ],
+    "9.1 Create `scripts/seed.py` with `seed_catalog()`: insert ≥ 60 SKUs across categories (Maggi variants, Parle-G, oils, Surf Excel, atta, dal, rice, biscuits, detergents) with English names, Hindi aliases, Marathi aliases, pack sizes, unit prices": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470484236
+      }
+    ],
+    "9.2 Add `seed_buyers()`: insert 15–20 Nashik-area buyers with names, phones, route assignments (`nashik_city`, `nashik_road`, `igatpuri`, `sinnar`), credit limits, outstanding dues, some entries > 30 days overdue": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470484298
+      }
+    ],
+    "9.3 Add `seed_policies()`: one `mov` row per route, one `approval_threshold` row per route, one `route` row per route (delivery days), ≥ 5 `scheme` rows (Maggi carton discount, oil bulk discount, atta bag tier, biscuit volume discount, detergent monthly scheme)": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470484360
+      }
+    ],
+    "9.4 Create `seed/media/` with 3 `.ogg` voice notes, 3 `.jpg` chit images, 2 `.pdf` PO files; write `seed/media/manifest.json` with metadata for each file": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470484423
+      }
+    ],
+    "9.5 Add `seed_text_messages()`: insert ≥ 20 sample text message records covering Hinglish, Marathi, English, messy references, edge cases": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470484486
+      }
+    ],
+    "9.6 Implement idempotent re-seeding: `DELETE FROM` each table in FK-safe order before inserting; run `python scripts/seed.py` twice and assert row counts are identical": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470484547
+      }
+    ],
+    "10.1 Create `web/index.html` (Jinja2 template): two-column layout — left: WhatsApp-style chat bubble list with text input, file/audio upload, send button; right: reasoning trace panel": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470484609
+      }
+    ],
+    "10.2 Wire send button via HTMX `hx-post` to `POST /webhook/whatsapp`; on response append buyer and agent bubbles to chat and swap in new trace JSON — driven by the synchronous webhook response body": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470484672
+      }
+    ],
+    "10.3 Build trace panel template rendering: detected language, transcription/OCR text, extracted entities, candidates with scores, match decisions with confidence, scheme applied, rule check outcomes with explanations, guard verdict, final reply": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470484734
+      }
+    ],
+    "10.4 Add Owner Approval tab: load `GET /approvals` on tab activation; render each pending approval with full order detail and Approve/Reject buttons calling approval endpoints via HTMX": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470484806
+      }
+    ],
+    "10.5 Add order JSON expansion: clicking an order bubble fetches `GET /orders/{order_id}` and renders structured JSON in a collapsible panel": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470484917
+      }
+    ],
+    "10.6 Manually verify UI renders correctly for one text order, one file upload, and one approval action": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470484981
+      }
+    ],
+    "11.1 Write `tests/test_e2e.py` with all 10 E2E tests using `TestClient` and `SIE_MODE=mock`, asserting on synchronous JSON response and DB state: (1) Hinglish text order, (2) Marathi voice note, (3) chit image, (4) PDF PO partial fill, (5) messy reference matched, (6) ambiguous item → `CLARIFYING`, (7) unknown item → `no_match`, (8) overdue credit → `PENDING_APPROVAL`, (9) guard blocks unsafe message, (10) two-turn conversation": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470485042
+      }
+    ],
+    "11.2 Write `tests/test_properties.py` implementing Properties 1–18 from the design with `@settings(max_examples=15)` for E2E webhook properties and `@settings(max_examples=50)` for unit properties": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470485101
+      }
+    ],
+    "11.3 Verify all 10 E2E tests and all 18 property tests pass with `SIE_MODE=mock` and no network access": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470485162
+      }
+    ],
+    "11.4 Run `pytest` (full suite) and confirm exit code 0": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470485226
+      }
+    ],
+    "12.1 Create `scripts/demo.py` with five labelled cases posting to the webhook and printing reply text and order JSON: (1) Hinglish messy reference matched, (2) Marathi voice note fixture, (3) handwritten chit image, (4) ambiguous item — agent asks rather than guesses, (5) overdue-credit order held with explanation": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470485293
+      }
+    ],
+    "12.2 Add `GET /demo/run` endpoint in `app/api/demo.py` and a \"Run Demo\" button in `web/index.html` that plays the five cases into the chat and trace panel sequentially": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470485353
+      }
+    ],
+    "12.3 Write final `README.md`: four workflow lines at top, \"What already exists\" section (Wati, Interakt, Udaan, Jumbotail — and what this agent adds), \"SIE Usage\" table, Mermaid architecture diagram, setup instructions including `scripts/check_sie_models.py` step, sentence \"Superlinked has permission to republish this project as an example.\"": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470485415
+      }
+    ],
+    "12.4 Add `LICENSE` file with MIT license text": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470485479
+      }
+    ],
+    "12.5 Run `python scripts/demo.py` confirming all five cases complete; run `pytest` confirming exit code 0": [
+      {
+        "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
+        "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
+        "timestamp": 1796470485543
+      }
+    ]
+  }
+}
