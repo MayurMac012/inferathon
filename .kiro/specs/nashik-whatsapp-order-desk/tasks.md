@@ -6,34 +6,34 @@ This plan implements the full Nashik Wholesale Kirana AI WhatsApp Order Desk in 
 
 ## Tasks
 
-- [ ] 1. SIE Model Check and SIE Client Foundation
-  - [ ] 1.1 Create `scripts/check_sie_models.py`: instantiate `SIEClient` from env vars, call `client.list_models()`, print availability table, write `sie_models_verified.json` with confirmed model ID per pipeline role
+- [x] 1. SIE Model Check and SIE Client Foundation
+  - [x] 1.1 Create `scripts/check_sie_models.py`: instantiate `SIEClient` from env vars, call `client.list_models()`, print availability table, write `sie_models_verified.json` with confirmed model ID per pipeline role
     _Requirements: 14.1, 14.2_
-  - [ ] 1.2 Create `app/config.py` with `ModelConfig` dataclass loading model IDs in precedence order: env var → `sie_models_verified.json` → hard-coded fallback constant
+  - [x] 1.2 Create `app/config.py` with `ModelConfig` dataclass loading model IDs in precedence order: env var → `sie_models_verified.json` → hard-coded fallback constant
     _Requirements: 14.2_
-  - [ ] 1.3 Create `app/services/sie_client.py` with all nine wrapper methods (`transcribe`, `parse_image`, `parse_document`, `classify_intent`, `extract_order`, `encode`, `rerank`, `generate_reply`, `guard`), live mode via `sie_sdk.SIEClient`, and `tenacity` retry (3 attempts, 1 s initial delay, exponential backoff) on 503/429
+  - [x] 1.3 Create `app/services/sie_client.py` with all nine wrapper methods (`transcribe`, `parse_image`, `parse_document`, `classify_intent`, `extract_order`, `encode`, `rerank`, `generate_reply`, `guard`), live mode via `sie_sdk.SIEClient`, and `tenacity` retry (3 attempts, 1 s initial delay, exponential backoff) on 503/429
     _Requirements: 14.4, 14.5_
-  - [ ] 1.4 Implement mock mode in `SIEClient`: when `SIE_MODE=mock` intercept all calls with fixtures from `tests/fixtures/sie_mocks.py` keyed by `(method_name, input_hash)`; never instantiate the SDK or open any socket
+  - [x] 1.4 Implement mock mode in `SIEClient`: when `SIE_MODE=mock` intercept all calls with fixtures from `tests/fixtures/sie_mocks.py` keyed by `(method_name, input_hash)`; never instantiate the SDK or open any socket
     _Requirements: 2.5, 14.3_
-  - [ ] 1.5 Write `tests/fixtures/sie_mocks.py` with deterministic responses covering all nine methods and all 10 E2E test scenarios
+  - [x] 1.5 Write `tests/fixtures/sie_mocks.py` with deterministic responses covering all nine methods and all 10 E2E test scenarios
     _Requirements: 2.5, 14.3_
-  - [ ] 1.6 Write `tests/test_sie_client.py`: mock-mode interception for all nine methods, retry fires `n+1` times for `n < 3` failures, raises after 3 failures (Property 18), timeout propagation, each wrapper passes correct model ID from `ModelConfig`
+  - [x] 1.6 Write `tests/test_sie_client.py`: mock-mode interception for all nine methods, retry fires `n+1` times for `n < 3` failures, raises after 3 failures (Property 18), timeout propagation, each wrapper passes correct model ID from `ModelConfig`
     _Requirements: 15.2_
-  - [ ] 1.7 Update `README.md` with verified model IDs under a "SIE Models" table (role, env var, default model ID, SIE primitive)
+  - [x] 1.7 Update `README.md` with verified model IDs under a "SIE Models" table (role, env var, default model ID, SIE primitive)
     _Requirements: 14.2, 16.3_
   - [x] 1.8 Run `pytest tests/test_sie_client.py` and confirm all tests pass
     _Requirements: 15.5_
 
-- [ ] 2. Database Schema and Repository Layer
-  - [~] 2.1 Create `app/db/schema.py` with all 11 `CREATE TABLE IF NOT EXISTS` DDL statements; include `state TEXT NOT NULL DEFAULT 'IDLE'` and `context_json TEXT` on `conversations`; add all FK constraints; run `PRAGMA foreign_keys = ON`
+- [x] 2. Database Schema and Repository Layer
+  - [x] 2.1 Create `app/db/schema.py` with all 11 `CREATE TABLE IF NOT EXISTS` DDL statements; include `state TEXT NOT NULL DEFAULT 'IDLE'` and `context_json TEXT` on `conversations`; add all FK constraints; run `PRAGMA foreign_keys = ON`
     _Requirements: 11.1, 11.2, 11.3, 11.5_
-  - [~] 2.2 Add indexes: `messages(conversation_id)`, `messages(message_id)`, `orders(buyer_id, status)`, `credit_ledger(buyer_id, paid_at)`, `order_items(order_id)`, `approvals(order_id)`, `agent_traces(message_id)`
+  - [x] 2.2 Add indexes: `messages(conversation_id)`, `messages(message_id)`, `orders(buyer_id, status)`, `credit_ledger(buyer_id, paid_at)`, `order_items(order_id)`, `approvals(order_id)`, `agent_traces(message_id)`
     _Requirements: 11.2_
-  - [~] 2.3 Create `app/db/repositories.py` with parameterised `sqlite3` data-access functions for all 12 operations (get_or_create_conversation, save_message, save_order, save_order_items, save_trace, get_buyer, get_stock, get_credit_ledger, get_policies, save_approval, get_approval, update_approval); each accepts an explicit `conn` argument
+  - [x] 2.3 Create `app/db/repositories.py` with parameterised `sqlite3` data-access functions for all 12 operations (get_or_create_conversation, save_message, save_order, save_order_items, save_trace, get_buyer, get_stock, get_credit_ledger, get_policies, save_approval, get_approval, update_approval); each accepts an explicit `conn` argument
     _Requirements: 11.1, 11.2_
-  - [~] 2.4 Write `tests/test_db.py` using in-memory SQLite: verify schema creation, FK enforcement, and each repository function round-trips correctly
+  - [x] 2.4 Write `tests/test_db.py` using in-memory SQLite: verify schema creation, FK enforcement, and each repository function round-trips correctly
     _Requirements: 11.1, 11.2_
-  - [~] 2.5 Run `pytest tests/test_db.py` and confirm all tests pass
+  - [x] 2.5 Run `pytest tests/test_db.py` and confirm all tests pass
     _Requirements: 15.5_
 
 - [ ] 3. FastAPI Application Shell and API Endpoints

@@ -16,6 +16,11 @@
         "executionId": "8a5bd26b-f8e6-4227-afaf-3c29fbda4a3e",
         "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
         "timestamp": 1796481606391
+      },
+      {
+        "executionId": "4d941e21-472a-4d9b-83dd-a792fd530f71",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796486644318
       }
     ],
     "1.2 Create `app/config.py` with `ModelConfig` dataclass loading model IDs in precedence order: env var → `sie_models_verified.json` → hard-coded fallback constant": [
@@ -33,6 +38,11 @@
         "executionId": "8a5bd26b-f8e6-4227-afaf-3c29fbda4a3e",
         "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
         "timestamp": 1796481606464
+      },
+      {
+        "executionId": "4d941e21-472a-4d9b-83dd-a792fd530f71",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796486648017
       }
     ],
     "1.3 Create `app/services/sie_client.py` with all nine wrapper methods (`transcribe`, `parse_image`, `parse_document`, `classify_intent`, `extract_order`, `encode`, `rerank`, `generate_reply`, `guard`), live mode via `sie_sdk.SIEClient`, and `tenacity` retry (3 attempts, 1 s initial delay, exponential backoff) on 503/429": [
@@ -50,6 +60,11 @@
         "executionId": "8a5bd26b-f8e6-4227-afaf-3c29fbda4a3e",
         "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
         "timestamp": 1796481606525
+      },
+      {
+        "executionId": "4d941e21-472a-4d9b-83dd-a792fd530f71",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796486652593
       }
     ],
     "1.4 Implement mock mode in `SIEClient`: when `SIE_MODE=mock` intercept all calls with fixtures from `tests/fixtures/sie_mocks.py` keyed by `(method_name, input_hash)`; never instantiate the SDK or open any socket": [
@@ -67,6 +82,11 @@
         "executionId": "8a5bd26b-f8e6-4227-afaf-3c29fbda4a3e",
         "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
         "timestamp": 1796481606592
+      },
+      {
+        "executionId": "4d941e21-472a-4d9b-83dd-a792fd530f71",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796486958924
       }
     ],
     "1.5 Write `tests/fixtures/sie_mocks.py` with deterministic responses covering all nine methods and all 10 E2E test scenarios": [
@@ -84,6 +104,11 @@
         "executionId": "8a5bd26b-f8e6-4227-afaf-3c29fbda4a3e",
         "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
         "timestamp": 1796481606660
+      },
+      {
+        "executionId": "4d941e21-472a-4d9b-83dd-a792fd530f71",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796486963556
       }
     ],
     "1.6 Write `tests/test_sie_client.py`: mock-mode interception for all nine methods, retry fires `n+1` times for `n < 3` failures, raises after 3 failures (Property 18), timeout propagation, each wrapper passes correct model ID from `ModelConfig`": [
@@ -101,6 +126,11 @@
         "executionId": "8a5bd26b-f8e6-4227-afaf-3c29fbda4a3e",
         "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
         "timestamp": 1796481606727
+      },
+      {
+        "executionId": "4d941e21-472a-4d9b-83dd-a792fd530f71",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796486967166
       }
     ],
     "1.7 Update `README.md` with verified model IDs under a \"SIE Models\" table (role, env var, default model ID, SIE primitive)": [
@@ -118,6 +148,11 @@
         "executionId": "8a5bd26b-f8e6-4227-afaf-3c29fbda4a3e",
         "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
         "timestamp": 1796481606792
+      },
+      {
+        "executionId": "4d941e21-472a-4d9b-83dd-a792fd530f71",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796486971483
       }
     ],
     "1.8 Run `pytest tests/test_sie_client.py` and confirm all tests pass": [
@@ -177,6 +212,16 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470481408
+      },
+      {
+        "executionId": "52ce34e4-6ce0-4b89-98d8-ddc0d9c18c19",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796486347691
+      },
+      {
+        "executionId": "0ec9786c-1215-4b79-95b1-e61cd2456d4d",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796486579875
       }
     ],
     "2.2 Add indexes: `messages(conversation_id)`, `messages(message_id)`, `orders(buyer_id, status)`, `credit_ledger(buyer_id, paid_at)`, `order_items(order_id)`, `approvals(order_id)`, `agent_traces(message_id)`": [
@@ -184,6 +229,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470481472
+      },
+      {
+        "executionId": "0ec9786c-1215-4b79-95b1-e61cd2456d4d",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796486583875
       }
     ],
     "2.3 Create `app/db/repositories.py` with parameterised `sqlite3` data-access functions for all 12 operations (get_or_create_conversation, save_message, save_order, save_order_items, save_trace, get_buyer, get_stock, get_credit_ledger, get_policies, save_approval, get_approval, update_approval); each accepts an explicit `conn` argument": [
@@ -191,6 +241,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470481531
+      },
+      {
+        "executionId": "0ec9786c-1215-4b79-95b1-e61cd2456d4d",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796486588331
       }
     ],
     "2.4 Write `tests/test_db.py` using in-memory SQLite: verify schema creation, FK enforcement, and each repository function round-trips correctly": [
@@ -198,6 +253,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470481594
+      },
+      {
+        "executionId": "0ec9786c-1215-4b79-95b1-e61cd2456d4d",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796486592183
       }
     ],
     "2.5 Run `pytest tests/test_db.py` and confirm all tests pass": [
@@ -205,6 +265,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470481657
+      },
+      {
+        "executionId": "0ec9786c-1215-4b79-95b1-e61cd2456d4d",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796486596978
       }
     ],
     "3.1 Create `app/main.py`: run DDL at startup, load `ModelConfig`, mount routers, serve `web/` as static files": [
@@ -632,6 +697,20 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470485543
+      }
+    ],
+    "2. Database Schema and Repository Layer": [
+      {
+        "executionId": "0ec9786c-1215-4b79-95b1-e61cd2456d4d",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796486597042
+      }
+    ],
+    "1. SIE Model Check and SIE Client Foundation": [
+      {
+        "executionId": "4d941e21-472a-4d9b-83dd-a792fd530f71",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796486971531
       }
     ]
   }
