@@ -1,0 +1,11 @@
+{
+  "transcribe": "openai/whisper-large-v3-turbo",
+  "ocr": "lightonai/LightOnOCR-3-4B:markdown",
+  "doc_parse": "docling",
+  "intent": "fastino/GLiNER2.5-Decide",
+  "extract": "urchade/gliner_multi-v2.1",
+  "embed": "BAAI/bge-m3",
+  "rerank": "Qwen/Qwen3-Reranker-4B",
+  "generate": "Qwen/Qwen3.5-4B",
+  "guard": "Qwen/Qwen3Guard-Gen-4B"
+}
