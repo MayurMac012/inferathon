@@ -115,15 +115,15 @@ This plan implements the full Nashik Wholesale Kirana AI WhatsApp Order Desk in 
     _Requirements: 15.5_
 
 - [ ] 8. Order API and Full Reasoning Trace
-  - [~] 8.1 Complete `GET /orders/{order_id}` to return all `OrderDetail` fields including `scheme_applied`, `rule_checks` list, `unmatched_items`, and `trace_id`
+  - [x] 8.1 Complete `GET /orders/{order_id}` to return all `OrderDetail` fields including `scheme_applied`, `rule_checks` list, `unmatched_items`, and `trace_id`
     _Requirements: 10.1_
-  - [~] 8.2 Complete `GET /orders` with `buyer_id`/`status` filters and offset pagination (default page size 20)
+  - [x] 8.2 Complete `GET /orders` with `buyer_id`/`status` filters and offset pagination (default page size 20)
     _Requirements: 10.2_
-  - [~] 8.3 Complete `GET /traces/{trace_id}` returning full `ReasoningTrace` JSON from `agent_traces.trace_json`
+  - [x] 8.3 Complete `GET /traces/{trace_id}` returning full `ReasoningTrace` JSON from `agent_traces.trace_json`
     _Requirements: 10.4_
-  - [~] 8.4 Ensure `pipeline.py` writes a complete `ReasoningTrace` after each message covering: perception, language, intent, extraction, matches with scores, scheme, rule checks, guard verdict, reply text
+  - [x] 8.4 Ensure `pipeline.py` writes a complete `ReasoningTrace` after each message covering: perception, language, intent, extraction, matches with scores, scheme, rule checks, guard verdict, reply text
     _Requirements: 2.4, 3.5, 4.5, 5.6, 6.12, 8.4, 9.6, 10.3_
-  - [~] 8.5 Write `tests/test_orders_api.py`: `GET /orders/{id}` has all required fields (Property 17), `GET /orders` filters correctly, `GET /traces/{id}` returns non-empty trace
+  - [x] 8.5 Write `tests/test_orders_api.py`: `GET /orders/{id}` has all required fields (Property 17), `GET /orders` filters correctly, `GET /traces/{id}` returns non-empty trace
     _Requirements: 10.1, 10.2, 10.4_
   - [~] 8.6 Run `pytest tests/test_orders_api.py` and confirm all tests pass
     _Requirements: 15.5_

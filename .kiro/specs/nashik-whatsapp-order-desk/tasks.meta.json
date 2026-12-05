@@ -675,6 +675,16 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470483846
+      },
+      {
+        "executionId": "81961c60-af77-4c44-8b1d-0cf2624fcfc2",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796495322429
+      },
+      {
+        "executionId": "81961c60-af77-4c44-8b1d-0cf2624fcfc2",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796495738052
       }
     ],
     "8.2 Complete `GET /orders` with `buyer_id`/`status` filters and offset pagination (default page size 20)": [
@@ -682,6 +692,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470483911
+      },
+      {
+        "executionId": "81961c60-af77-4c44-8b1d-0cf2624fcfc2",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796495738597
       }
     ],
     "8.3 Complete `GET /traces/{trace_id}` returning full `ReasoningTrace` JSON from `agent_traces.trace_json`": [
@@ -689,6 +704,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470483974
+      },
+      {
+        "executionId": "81961c60-af77-4c44-8b1d-0cf2624fcfc2",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796495743399
       }
     ],
     "8.4 Ensure `pipeline.py` writes a complete `ReasoningTrace` after each message covering: perception, language, intent, extraction, matches with scores, scheme, rule checks, guard verdict, reply text": [
@@ -696,6 +716,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470484043
+      },
+      {
+        "executionId": "81961c60-af77-4c44-8b1d-0cf2624fcfc2",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796495744166
       }
     ],
     "8.5 Write `tests/test_orders_api.py`: `GET /orders/{id}` has all required fields (Property 17), `GET /orders` filters correctly, `GET /traces/{id}` returns non-empty trace": [
@@ -703,6 +728,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470484110
+      },
+      {
+        "executionId": "81961c60-af77-4c44-8b1d-0cf2624fcfc2",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796495749232
       }
     ],
     "8.6 Run `pytest tests/test_orders_api.py` and confirm all tests pass": [
