@@ -157,9 +157,9 @@ This plan implements the full Nashik Wholesale Kirana AI WhatsApp Order Desk in 
     _Requirements: 13.1, 13.2, 13.3_
 
 - [ ] 11. End-to-End and Property-Based Tests
-  - [ ] 11.1 Write `tests/test_e2e.py` with all 10 E2E tests using `TestClient` and `SIE_MODE=mock`, asserting on synchronous JSON response and DB state: (1) Hinglish text order, (2) Marathi voice note, (3) chit image, (4) PDF PO partial fill, (5) messy reference matched, (6) ambiguous item → `CLARIFYING`, (7) unknown item → `no_match`, (8) overdue credit → `PENDING_APPROVAL`, (9) guard blocks unsafe message, (10) two-turn conversation
+  - [x] 11.1 Write `tests/test_e2e.py` with all 10 E2E tests using `TestClient` and `SIE_MODE=mock`, asserting on synchronous JSON response and DB state: (1) Hinglish text order, (2) Marathi voice note, (3) chit image, (4) PDF PO partial fill, (5) messy reference matched, (6) ambiguous item → `CLARIFYING`, (7) unknown item → `no_match`, (8) overdue credit → `PENDING_APPROVAL`, (9) guard blocks unsafe message, (10) two-turn conversation
     _Requirements: 15.1_
-  - [ ] 11.2 Write `tests/test_properties.py` implementing Properties 1–18 from the design with `@settings(max_examples=15)` for E2E webhook properties and `@settings(max_examples=50)` for unit properties
+  - [x] 11.2 Write `tests/test_properties.py` implementing Properties 1–18 from the design with `@settings(max_examples=15)` for E2E webhook properties and `@settings(max_examples=50)` for unit properties
     _Requirements: 15.1, 15.2, 15.3_
   - [ ] 11.3 Verify all 10 E2E tests and all 18 property tests pass with `SIE_MODE=mock` and no network access
     _Requirements: 15.4_
