@@ -829,6 +829,26 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470484609
+      },
+      {
+        "executionId": "0e91c703-9f0e-47c0-9385-21d8277cb8d4",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796498708164
+      },
+      {
+        "executionId": "0e91c703-9f0e-47c0-9385-21d8277cb8d4",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796499236075
+      },
+      {
+        "executionId": "21e0028b-ae66-41bb-98a0-21ee24535ace",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796500018697
+      },
+      {
+        "executionId": "21e0028b-ae66-41bb-98a0-21ee24535ace",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796500452810
       }
     ],
     "10.2 Wire send button via HTMX `hx-post` to `POST /webhook/whatsapp`; on response append buyer and agent bubbles to chat and swap in new trace JSON — driven by the synchronous webhook response body": [
@@ -836,6 +856,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470484672
+      },
+      {
+        "executionId": "0e91c703-9f0e-47c0-9385-21d8277cb8d4",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796499237574
       }
     ],
     "10.3 Build trace panel template rendering: detected language, transcription/OCR text, extracted entities, candidates with scores, match decisions with confidence, scheme applied, rule check outcomes with explanations, guard verdict, final reply": [
@@ -843,6 +868,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470484734
+      },
+      {
+        "executionId": "0e91c703-9f0e-47c0-9385-21d8277cb8d4",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796499242946
       }
     ],
     "10.4 Add Owner Approval tab: load `GET /approvals` on tab activation; render each pending approval with full order detail and Approve/Reject buttons calling approval endpoints via HTMX": [
@@ -850,6 +880,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470484806
+      },
+      {
+        "executionId": "0e91c703-9f0e-47c0-9385-21d8277cb8d4",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796499244179
       }
     ],
     "10.5 Add order JSON expansion: clicking an order bubble fetches `GET /orders/{order_id}` and renders structured JSON in a collapsible panel": [
@@ -857,6 +892,11 @@
         "executionId": "2bc55ce4-7cf7-4b80-a29e-b5a3ac2ed72b",
         "chatSessionId": "sess_18544576-8923-4858-b140-ce9507db443a",
         "timestamp": 1796470484917
+      },
+      {
+        "executionId": "0e91c703-9f0e-47c0-9385-21d8277cb8d4",
+        "chatSessionId": "sess_6e3ee85d-a63e-45af-8cdd-39fe068250e6",
+        "timestamp": 1796499249786
       }
     ],
     "10.6 Manually verify UI renders correctly for one text order, one file upload, and one approval action": [

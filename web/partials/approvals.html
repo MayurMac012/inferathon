@@ -1,0 +1,28 @@
+{# Rendered by GET /ui/approvals — full approval queue. #}
+{% if approvals %}
+  {% for a in approvals %}
+  <div class="approval-card" id="approval-card-{{ a.id }}">
+    <h3>Order {{ a.order_id[:8] }}… — {{ a.buyer_name }}</h3>
+    <div class="detail">
+      <strong>Reason:</strong> {{ a.reason }}<br/>
+      <strong>Net Total:</strong> ₹{{ "%.2f"|format(a.net_total or 0) }}<br/>
+      <strong>Phone:</strong> {{ a.buyer_phone }}<br/>
+      <strong>Created:</strong> {{ a.created_at[:19] }}
+    </div>
+    <div class="actions">
+      <button class="btn-approve"
+              hx-post="/ui/approvals/{{ a.id }}/approve"
+              hx-target="#approval-card-{{ a.id }}"
+              hx-swap="outerHTML"
+              hx-confirm="Approve this order?">✅ Approve</button>
+      <button class="btn-reject"
+              hx-post="/ui/approvals/{{ a.id }}/reject"
+              hx-target="#approval-card-{{ a.id }}"
+              hx-swap="outerHTML"
+              hx-confirm="Reject this order?">❌ Reject</button>
+    </div>
+  </div>
+  {% endfor %}
+{% else %}
+  <p style="color:#aaa;padding:16px">No pending approvals. 🎉</p>
+{% endif %}

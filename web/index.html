@@ -1,0 +1,267 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Nashik Kirana AI — Order Desk Simulator</title>
+  <script src="https://unpkg.com/htmx.org@1.9.12/dist/htmx.min.js"></script>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body { font-family: system-ui, sans-serif; background: #f0f2f5; height: 100vh; display: flex; flex-direction: column; }
+    header { background: #075e54; color: #fff; padding: 12px 20px; display: flex; align-items: center; gap: 12px; }
+    header h1 { font-size: 1.1rem; font-weight: 600; }
+    .badge { background: #25d366; color: #fff; border-radius: 999px; padding: 2px 10px; font-size: 0.75rem; }
+    .tab-bar { display: flex; background: #128c7e; }
+    .tab-bar button { flex: 1; padding: 10px; color: #fff; background: transparent; border: none; cursor: pointer; font-size: 0.9rem; border-bottom: 3px solid transparent; }
+    .tab-bar button.active { border-bottom-color: #25d366; font-weight: 600; }
+    .tab-content { display: none; flex: 1; overflow: hidden; }
+    .tab-content.active { display: flex; }
+
+    /* ---- Simulator tab ---- */
+    .sim-left { width: 420px; min-width: 320px; display: flex; flex-direction: column; background: #e5ddd5; border-right: 1px solid #ccc; }
+    .chat-header { background: #075e54; color: #fff; padding: 10px 14px; font-weight: 600; font-size: 0.95rem; }
+    #chat-thread { flex: 1; overflow-y: auto; padding: 12px; display: flex; flex-direction: column; gap: 8px; }
+    .bubble { max-width: 80%; padding: 8px 12px; border-radius: 8px; font-size: 0.88rem; line-height: 1.4; word-break: break-word; }
+    .bubble.inbound  { background: #fff; align-self: flex-start; border-radius: 0 8px 8px 8px; }
+    .bubble.outbound { background: #dcf8c6; align-self: flex-end; border-radius: 8px 0 8px 8px; }
+    .bubble .meta    { font-size: 0.72rem; color: #888; margin-top: 4px; display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+    .state-badge { font-size: 0.65rem; padding: 1px 7px; border-radius: 999px; background: #128c7e; color: #fff; }
+    .input-area { background: #f0f0f0; padding: 10px 12px; border-top: 1px solid #ddd; display: flex; flex-direction: column; gap: 8px; }
+    .input-row { display: flex; gap: 8px; align-items: center; }
+    .input-row select, .input-row input[type=text] { flex: 1; padding: 8px 10px; border-radius: 6px; border: 1px solid #ccc; font-size: 0.88rem; }
+    .input-row button { background: #075e54; color: #fff; border: none; border-radius: 6px; padding: 8px 16px; cursor: pointer; font-size: 0.88rem; }
+    .input-row button:hover { background: #128c7e; }
+    .quick-fills { display: flex; gap: 6px; flex-wrap: wrap; }
+    .quick-fills button { font-size: 0.72rem; background: #fff; border: 1px solid #ccc; border-radius: 999px; padding: 3px 10px; cursor: pointer; }
+    .quick-fills button:hover { background: #e0f7ea; }
+
+    /* ---- Trace panel ---- */
+    .sim-right { flex: 1; overflow-y: auto; background: #fff; padding: 16px; }
+    .trace-title { font-weight: 700; font-size: 1rem; color: #075e54; margin-bottom: 12px; }
+    #trace-panel { font-size: 0.82rem; color: #333; }
+    .trace-section { margin-bottom: 12px; }
+    .trace-section h4 { font-size: 0.8rem; text-transform: uppercase; letter-spacing: .05em; color: #888; margin-bottom: 4px; }
+    .trace-section p  { background: #f8f8f8; border-left: 3px solid #25d366; padding: 6px 10px; border-radius: 4px; white-space: pre-wrap; }
+    .chip { display: inline-block; padding: 2px 8px; border-radius: 999px; font-size: 0.72rem; margin: 2px; }
+    .chip.matched   { background: #dcf8c6; color: #075e54; }
+    .chip.ambiguous { background: #fff3cd; color: #856404; }
+    .chip.no_match  { background: #f8d7da; color: #842029; }
+    .chip.safe      { background: #d1e7dd; color: #0f5132; }
+    .chip.unsafe    { background: #f8d7da; color: #842029; }
+
+    /* ---- Approvals tab ---- */
+    .approvals-panel { flex: 1; overflow-y: auto; padding: 16px; background: #fff; }
+    .approval-card { border: 1px solid #dee2e6; border-radius: 8px; padding: 14px; margin-bottom: 12px; }
+    .approval-card h3 { font-size: 0.95rem; font-weight: 600; margin-bottom: 6px; }
+    .approval-card .detail { font-size: 0.82rem; color: #555; margin-bottom: 10px; }
+    .approval-card .actions { display: flex; gap: 8px; }
+    .btn-approve { background: #198754; color: #fff; border: none; border-radius: 6px; padding: 7px 16px; cursor: pointer; font-size: 0.85rem; }
+    .btn-reject  { background: #dc3545; color: #fff; border: none; border-radius: 6px; padding: 7px 16px; cursor: pointer; font-size: 0.85rem; }
+    .decided { opacity: 0.55; font-style: italic; font-size: 0.82rem; padding: 4px 0; }
+
+    /* ---- Orders tab ---- */
+    .orders-panel { flex: 1; overflow-y: auto; padding: 16px; background: #fff; }
+    details { border: 1px solid #dee2e6; border-radius: 6px; margin-bottom: 10px; }
+    summary { padding: 10px 14px; cursor: pointer; font-size: 0.88rem; font-weight: 500; list-style: none; display: flex; justify-content: space-between; align-items: center; }
+    summary::-webkit-details-marker { display: none; }
+    .order-detail-body { padding: 12px 14px; font-size: 0.82rem; border-top: 1px solid #eee; }
+    pre.json-view { background: #f8f8f8; padding: 10px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap; font-size: 0.78rem; }
+
+    /* htmx indicator */
+    .htmx-indicator { opacity: 0; transition: opacity 0.2s; }
+    .htmx-request .htmx-indicator { opacity: 1; }
+  </style>
+</head>
+<body>
+
+<header>
+  <span>🛒</span>
+  <h1>Nashik Kirana AI — WhatsApp Order Desk Simulator</h1>
+  {% if pending_approval_count > 0 %}
+    <span class="badge">{{ pending_approval_count }} pending</span>
+  {% endif %}
+</header>
+
+<div class="tab-bar">
+  <button class="active" onclick="showTab('simulator', this)">💬 Simulator</button>
+  <button onclick="showTab('approvals', this); loadApprovals()">✅ Approvals</button>
+  <button onclick="showTab('orders', this); loadOrders()">📦 Orders</button>
+</div>
+
+<!-- ============================= SIMULATOR TAB ============================= -->
+<div id="tab-simulator" class="tab-content active">
+  <div class="sim-left">
+    <div class="chat-header">
+      WhatsApp Order Simulator
+    </div>
+
+    <div id="chat-thread">
+      <div class="bubble inbound">
+        <span>👋 Select a buyer below and send a message to start.</span>
+      </div>
+    </div>
+
+    <div class="input-area">
+      <!-- Quick-fill sample scenarios -->
+      <div class="quick-fills">
+        <button onclick="fillMessage('Maggi 10 box aur sunflower oil 15 litre chahiye')">Hinglish order</button>
+        <button onclick="fillMessage('मला मॅगी 10 बॉक्स आणि सूर्यफूल तेल 15 लिटर हवे')">Marathi order</button>
+        <button onclick="fillMessage('Please send 2 cartons Parle-G and 5kg Toor dal')">English order</button>
+        <button onclick="fillMessage('tel 15L bhej do ASAP')">Messy reference</button>
+        <button onclick="fillMessage('confirm')">Confirm order</button>
+        <button onclick="fillMessage('1')">Clarify: pick 1</button>
+      </div>
+
+      <!-- Buyer + message type selector -->
+      <div class="input-row">
+        <select id="buyer-select" title="Select buyer">
+          <option value="">— enter phone or select buyer —</option>
+          {% for b in buyers %}
+          <option value="{{ b.phone }}">{{ b.name }} ({{ b.phone }})</option>
+          {% endfor %}
+        </select>
+        <select id="msg-type" title="Message type">
+          <option value="text">Text</option>
+          <option value="audio">Audio</option>
+          <option value="image">Image</option>
+          <option value="document">Document</option>
+        </select>
+      </div>
+
+      <!-- Text input + file upload + send -->
+      <form id="send-form"
+            hx-post="/ui/send"
+            hx-target="#htmx-swap-target"
+            hx-swap="innerHTML"
+            hx-encoding="multipart/form-data"
+            hx-indicator="#send-spinner"
+            onsubmit="prepareForm(event)">
+        <div class="input-row">
+          <input type="hidden" name="phone" id="phone-hidden" value="" />
+          <input type="hidden" name="message_type" id="msg-type-hidden" value="text" />
+          <input type="text" id="msg-body" name="body" placeholder="Type a message…" />
+          <input type="file" id="file-input" name="file" style="display:none" />
+          <button type="button" onclick="document.getElementById('file-input').click()" title="Attach file">📎</button>
+          <button type="submit">Send ▶</button>
+          <span class="htmx-indicator" id="send-spinner">⏳</span>
+        </div>
+      </form>
+
+      <!-- HTMX swap target: chat bubbles appear here -->
+      <div id="htmx-swap-target"></div>
+    </div>
+  </div>
+
+  <!-- Right: reasoning trace panel -->
+  <div class="sim-right">
+    <div class="trace-title">🔍 Reasoning Trace</div>
+    <div id="trace-panel">
+      <p style="color:#aaa;font-size:0.85rem">Send a message to see the step-by-step reasoning trace here.</p>
+    </div>
+  </div>
+</div>
+
+<!-- ============================= APPROVALS TAB ============================= -->
+<div id="tab-approvals" class="tab-content">
+  <div class="approvals-panel" id="approvals-container">
+    <p style="color:#aaa">Loading approvals…</p>
+  </div>
+</div>
+
+<!-- ============================= ORDERS TAB ============================= -->
+<div id="tab-orders" class="tab-content">
+  <div class="orders-panel" id="orders-container">
+    <p style="color:#aaa">Loading orders…</p>
+  </div>
+</div>
+
+<script>
+// ---------------------------------------------------------------------------
+// Tab switching
+// ---------------------------------------------------------------------------
+function showTab(name, btn) {
+  document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-bar button').forEach(el => el.classList.remove('active'));
+  document.getElementById('tab-' + name).classList.add('active');
+  btn.classList.add('active');
+}
+
+// ---------------------------------------------------------------------------
+// Form preparation
+// ---------------------------------------------------------------------------
+function prepareForm(e) {
+  const phone = document.getElementById('buyer-select').value;
+  document.getElementById('phone-hidden').value = phone || '+919999999999';
+  document.getElementById('msg-type-hidden').value = document.getElementById('msg-type').value;
+}
+
+// ---------------------------------------------------------------------------
+// Quick-fill helpers
+// ---------------------------------------------------------------------------
+function fillMessage(text) {
+  document.getElementById('msg-body').value = text;
+}
+
+// ---------------------------------------------------------------------------
+// After HTMX swap: move chat bubbles into the thread and update trace panel
+// ---------------------------------------------------------------------------
+document.body.addEventListener('htmx:afterSwap', function(evt) {
+  if (evt.detail.target.id === 'htmx-swap-target') {
+    // Move the chat bubbles into the thread
+    const swap = document.getElementById('htmx-swap-target');
+    const thread = document.getElementById('chat-thread');
+    const bubbles = swap.querySelectorAll('.bubble');
+    bubbles.forEach(b => { thread.appendChild(b); });
+
+    // Update trace panel
+    const traceSrc = swap.querySelector('[data-trace-html]');
+    if (traceSrc) {
+      document.getElementById('trace-panel').innerHTML = traceSrc.innerHTML;
+    }
+
+    // Clear input
+    document.getElementById('msg-body').value = '';
+    swap.innerHTML = '';
+
+    // Scroll chat to bottom
+    thread.scrollTop = thread.scrollHeight;
+  }
+});
+
+// ---------------------------------------------------------------------------
+// Load approvals and orders tabs
+// ---------------------------------------------------------------------------
+function loadApprovals() {
+  htmx.ajax('GET', '/ui/approvals', {target: '#approvals-container', swap: 'innerHTML'});
+}
+
+function loadOrders() {
+  fetch('/orders?page_size=50')
+    .then(r => r.json())
+    .then(data => {
+      const container = document.getElementById('orders-container');
+      if (!data.items || data.items.length === 0) {
+        container.innerHTML = '<p style="color:#aaa">No orders yet.</p>';
+        return;
+      }
+      container.innerHTML = data.items.map(o => `
+        <details>
+          <summary>
+            <span>Order <code>${o.order_id.substring(0, 8)}…</code> — ${o.status}</span>
+            <span style="font-size:0.78rem;color:#888">₹${o.net_total.toFixed(2)}</span>
+          </summary>
+          <div class="order-detail-body"
+               hx-get="/ui/orders/${o.order_id}"
+               hx-trigger="toggle once"
+               hx-swap="innerHTML">
+            Loading…
+          </div>
+        </details>
+      `).join('');
+      htmx.process(container);
+    });
+}
+</script>
+
+</body>
+</html>

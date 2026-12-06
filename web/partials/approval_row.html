@@ -1,0 +1,9 @@
+{# Returned after approve/reject — replaces the card in-place. #}
+<div class="approval-card decided" id="approval-card-{{ approval_id }}">
+  Order {{ order_id[:8] }}… —
+  {% if decision == "approved" %}
+    <span style="color:#198754;font-weight:600">✅ Approved</span>
+  {% else %}
+    <span style="color:#dc3545;font-weight:600">❌ Rejected</span>
+  {% endif %}
+</div>

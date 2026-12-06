@@ -1,0 +1,40 @@
+{# Rendered inside a <details> element when expanded. #}
+<div>
+  <p style="margin-bottom:8px">
+    <strong>Buyer:</strong> {{ buyer.get('name', '—') }} ({{ buyer.get('phone', '') }})<br/>
+    <strong>Status:</strong> {{ order.status }}<br/>
+    <strong>Gross:</strong> ₹{{ "%.2f"|format(order.gross_total or 0) }}
+    &nbsp;|&nbsp;<strong>Discount:</strong> ₹{{ "%.2f"|format(order.discount_amount or 0) }}
+    &nbsp;|&nbsp;<strong>Net:</strong> ₹{{ "%.2f"|format(order.net_total or 0) }}
+    {% if order.scheme_name %}<br/><strong>Scheme:</strong> {{ order.scheme_name }}{% endif %}
+  </p>
+
+  {% if items %}
+  <table style="width:100%;border-collapse:collapse;font-size:0.8rem;margin-bottom:8px">
+    <thead>
+      <tr style="background:#f0f0f0;text-align:left">
+        <th style="padding:4px 8px">Item</th>
+        <th style="padding:4px 8px">SKU</th>
+        <th style="padding:4px 8px">Req</th>
+        <th style="padding:4px 8px">Conf</th>
+        <th style="padding:4px 8px">Decision</th>
+        <th style="padding:4px 8px">Status</th>
+      </tr>
+    </thead>
+    <tbody>
+    {% for item in items %}
+      <tr style="border-top:1px solid #eee">
+        <td style="padding:4px 8px">{{ item.raw_name }}</td>
+        <td style="padding:4px 8px">{{ item.sku_name or '—' }}</td>
+        <td style="padding:4px 8px">{{ item.qty_requested }}</td>
+        <td style="padding:4px 8px">{{ item.qty_confirmed }}</td>
+        <td style="padding:4px 8px">{{ item.match_decision or '—' }}</td>
+        <td style="padding:4px 8px">{{ item.status }}</td>
+      </tr>
+    {% endfor %}
+    </tbody>
+  </table>
+  {% else %}
+    <p style="color:#aaa;font-size:0.82rem">No line items.</p>
+  {% endif %}
+</div>

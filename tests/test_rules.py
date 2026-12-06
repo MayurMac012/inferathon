@@ -5,7 +5,7 @@ Covers every boundary condition for all six rule modules plus the
 escalation aggregator.  Properties 10-15 from design.md are tested
 with Hypothesis (max_examples=50 for unit rules, 15 for integration).
 
-No SIE calls are made — all rules are pure Python + SQLite.
+No SIE calls are made -- all rules are pure Python + SQLite.
 """
 
 from __future__ import annotations
@@ -14,7 +14,7 @@ import json
 import sqlite3
 import sys
 import uuid
-from datetime import date, timedelta
+from datetime import date, datetime, timedelta, timezone
 from pathlib import Path
 from typing import Any
 
@@ -70,7 +70,9 @@ def _seed_policy(conn, route_id, pol_type, name, params, pol_id=None):
 
 
 def _add_ledger(conn, buyer_id, amount, days_ago=0, paid=False):
-    due = (date.today() - timedelta(days=days_ago)).isoformat()
+    # Use UTC date to match check_credit's _today() which also uses UTC,
+    # so the 30-day vs 31-day boundary never flakes between midnight UTC and 05:30 IST.
+    due = (datetime.now(timezone.utc).date() - timedelta(days=days_ago)).isoformat()
     paid_at = "2020-01-01" if paid else None
     conn.execute(
         "INSERT INTO credit_ledger (id, buyer_id, amount, due_date, paid_at) VALUES (?,?,?,?,?)",

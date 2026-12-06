@@ -1,0 +1,75 @@
+{# Reasoning trace panel content. Used both inline and via HTMX GET /ui/trace/{id}. #}
+{% if trace %}
+
+{% if trace.perception %}
+<div class="trace-section">
+  <h4>Perception</h4>
+  <p><strong>Type:</strong> {{ trace.perception.message_type }}
+  {% if trace.perception.text %} | <strong>Text:</strong> {{ trace.perception.text[:200] }}{% endif %}
+  {% if trace.perception.model_used and trace.perception.model_used != 'passthrough' %}
+    | <em>model: {{ trace.perception.model_used }}</em>
+  {% endif %}</p>
+</div>
+{% endif %}
+
+<div class="trace-section">
+  <h4>Intent & Language</h4>
+  <p>
+    <strong>Intent:</strong> {{ trace.intent or '—' }}
+    ({{ "%.0f"|format((trace.confidence or 0) * 100) }}%)
+    &nbsp;|&nbsp;
+    <strong>Language:</strong> {{ trace.language or '—' }}
+  </p>
+</div>
+
+{% if trace.order_data and trace.order_data.get('items') %}
+<div class="trace-section">
+  <h4>Extracted Items</h4>
+  <p>
+  {% for item in trace.order_data.get('items', []) %}
+    <strong>{{ item.raw_name }}</strong> × {{ item.qty }} {{ item.unit or '' }}{% if not loop.last %}, {% endif %}
+  {% endfor %}
+  </p>
+</div>
+{% endif %}
+
+{% if trace.matches %}
+<div class="trace-section">
+  <h4>SKU Match Decisions</h4>
+  <p>
+  {% for m in trace.matches %}
+    <span class="chip {{ m.decision }}">{{ m.raw_name }}: {{ m.decision }}
+      ({{ "%.0f"|format((m.confidence or 0) * 100) }}%)
+    </span>
+  {% endfor %}
+  </p>
+</div>
+{% endif %}
+
+{% if trace.rules %}
+<div class="trace-section">
+  <h4>Rule Checks</h4>
+  {% for name, explanation in trace.rules.items() %}
+  <p><strong>{{ name }}:</strong> {{ explanation }}</p>
+  {% endfor %}
+</div>
+{% endif %}
+
+{% if trace.guard %}
+<div class="trace-section">
+  <h4>Guard</h4>
+  <p><span class="chip {{ trace.guard.verdict | lower }}">{{ trace.guard.verdict }}</span>
+  {% if trace.guard.reason %} — {{ trace.guard.reason }}{% endif %}</p>
+</div>
+{% endif %}
+
+{% if trace.reply_text %}
+<div class="trace-section">
+  <h4>Final Reply</h4>
+  <p>{{ trace.reply_text }}</p>
+</div>
+{% endif %}
+
+{% else %}
+<p style="color:#aaa;font-size:0.85rem">No trace data available.</p>
+{% endif %}

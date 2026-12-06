@@ -1,0 +1,27 @@
+{# Rendered by /ui/send after pipeline runs. #}
+{# HTMX swaps this into #htmx-swap-target, then JS moves the bubbles into the thread. #}
+
+<div class="bubble inbound">
+  {{ inbound_body }}
+</div>
+
+<div class="bubble outbound">
+  {{ reply_text or "(no reply)" }}
+  <div class="meta">
+    <span class="state-badge">{{ status }}</span>
+    {% if order_id %}
+      <a href="#" onclick="htmx.ajax('GET','/ui/orders/{{ order_id }}',{target:'#order-inline-{{ order_id }}',swap:'innerHTML'});return false"
+         style="color:#075e54;font-size:0.72rem">📦 View order</a>
+      <span id="order-inline-{{ order_id }}"></span>
+    {% endif %}
+    {% if trace_id %}
+      <a href="#" onclick="htmx.ajax('GET','/ui/trace/{{ trace_id }}',{target:'#trace-panel',swap:'innerHTML'});return false"
+         style="color:#075e54;font-size:0.72rem">🔍 Trace</a>
+    {% endif %}
+  </div>
+</div>
+
+{# Trace data embedded for JS extraction #}
+<div data-trace-html style="display:none">
+  {% include "partials/trace_panel.html" %}
+</div>

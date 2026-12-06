@@ -51,7 +51,7 @@ This plan implements the full Nashik Wholesale Kirana AI WhatsApp Order Desk in 
     _Requirements: 7.3, 7.4_
   - [x] 3.7 Write `tests/test_api.py`: 422 on bad payload, 200+challenge for valid verify token, 403 for invalid token, 403 for wrong hub.mode
     _Requirements: 1.2, 1.4_
-  - [~] 3.8 Run `pytest tests/test_api.py` and confirm all tests pass
+  - [ ] 3.8 Run `pytest tests/test_api.py` and confirm all tests pass
     _Requirements: 15.5_
 
 - [ ] 4. Agent Pipeline — Perception and Extraction
@@ -63,7 +63,7 @@ This plan implements the full Nashik Wholesale Kirana AI WhatsApp Order Desk in 
     _Requirements: 1.3, 1.5, 9.1_
   - [x] 4.4 Write `tests/test_perceive.py` and `tests/test_extract.py`: each message type routes to correct SIE method, intent enum always valid (Property 4), extraction returns schema-conforming output (Property 5), non-order intent produces no order row (Property 6)
     _Requirements: 4.1, 4.2, 4.4_
-  - [~] 4.5 Run `pytest tests/test_perceive.py tests/test_extract.py` and confirm all tests pass
+  - [ ] 4.5 Run `pytest tests/test_perceive.py tests/test_extract.py` and confirm all tests pass
     _Requirements: 15.5_
 
 - [x] 5. Catalog Indexer and SKU Matching
@@ -99,7 +99,7 @@ This plan implements the full Nashik Wholesale Kirana AI WhatsApp Order Desk in 
     _Requirements: 6.1, 6.2, 6.3, 6.4, 6.5, 6.6, 6.7, 6.8, 6.9, 6.10, 6.11, 6.12, 9.3_
   - [x] 6.9 Write `tests/test_rules.py` covering every boundary condition and Properties 10–15: partial fill qty, zero stock, balance sum exact, overdue at 30 vs 31 days, credit limit boundary, MOV boundary, scheme trigger at exact quantity and one below, threshold boundary
     _Requirements: 15.3_
-  - [~] 6.10 Run `pytest tests/test_rules.py` and confirm all tests pass
+  - [ ] 6.10 Run `pytest tests/test_rules.py` and confirm all tests pass
     _Requirements: 15.5_
 
 - [ ] 7. Reply Generation, Guard, and Multi-Turn State
@@ -111,7 +111,7 @@ This plan implements the full Nashik Wholesale Kirana AI WhatsApp Order Desk in 
     _Requirements: 7.1, 7.3, 7.4, 7.6_
   - [x] 7.4 Write `tests/test_reply.py`: SAFE guard sends draft (Property 16 safe path), UNSAFE guard sends fallback not draft (Property 16), Hinglish reply stays Roman, Marathi triggers `generate_reply`, confirmation token transitions to `PENDING_APPROVAL`
     _Requirements: 8.2, 8.3, 8.5, 9.3_
-  - [~] 7.5 Run `pytest tests/test_reply.py` and confirm all tests pass
+  - [ ] 7.5 Run `pytest tests/test_reply.py` and confirm all tests pass
     _Requirements: 15.5_
 
 - [ ] 8. Order API and Full Reasoning Trace
@@ -125,7 +125,7 @@ This plan implements the full Nashik Wholesale Kirana AI WhatsApp Order Desk in 
     _Requirements: 2.4, 3.5, 4.5, 5.6, 6.12, 8.4, 9.6, 10.3_
   - [x] 8.5 Write `tests/test_orders_api.py`: `GET /orders/{id}` has all required fields (Property 17), `GET /orders` filters correctly, `GET /traces/{id}` returns non-empty trace
     _Requirements: 10.1, 10.2, 10.4_
-  - [~] 8.6 Run `pytest tests/test_orders_api.py` and confirm all tests pass
+  - [ ] 8.6 Run `pytest tests/test_orders_api.py` and confirm all tests pass
     _Requirements: 15.5_
 
 - [x] 9. Seed Data
@@ -143,39 +143,39 @@ This plan implements the full Nashik Wholesale Kirana AI WhatsApp Order Desk in 
     _Requirements: 12.5_
 
 - [ ] 10. Simulator UI
-  - [~] 10.1 Create `web/index.html` (Jinja2 template): two-column layout — left: WhatsApp-style chat bubble list with text input, file/audio upload, send button; right: reasoning trace panel
+  - [x] 10.1 Create `web/index.html` (Jinja2 template): two-column layout — left: WhatsApp-style chat bubble list with text input, file/audio upload, send button; right: reasoning trace panel
     _Requirements: 13.1_
-  - [~] 10.2 Wire send button via HTMX `hx-post` to `POST /webhook/whatsapp`; on response append buyer and agent bubbles to chat and swap in new trace JSON — driven by the synchronous webhook response body
+  - [x] 10.2 Wire send button via HTMX `hx-post` to `POST /webhook/whatsapp`; on response append buyer and agent bubbles to chat and swap in new trace JSON — driven by the synchronous webhook response body
     _Requirements: 1.3, 13.1, 13.2_
-  - [~] 10.3 Build trace panel template rendering: detected language, transcription/OCR text, extracted entities, candidates with scores, match decisions with confidence, scheme applied, rule check outcomes with explanations, guard verdict, final reply
+  - [x] 10.3 Build trace panel template rendering: detected language, transcription/OCR text, extracted entities, candidates with scores, match decisions with confidence, scheme applied, rule check outcomes with explanations, guard verdict, final reply
     _Requirements: 13.2_
-  - [~] 10.4 Add Owner Approval tab: load `GET /approvals` on tab activation; render each pending approval with full order detail and Approve/Reject buttons calling approval endpoints via HTMX
+  - [x] 10.4 Add Owner Approval tab: load `GET /approvals` on tab activation; render each pending approval with full order detail and Approve/Reject buttons calling approval endpoints via HTMX
     _Requirements: 7.5, 13.3_
-  - [~] 10.5 Add order JSON expansion: clicking an order bubble fetches `GET /orders/{order_id}` and renders structured JSON in a collapsible panel
+  - [x] 10.5 Add order JSON expansion: clicking an order bubble fetches `GET /orders/{order_id}` and renders structured JSON in a collapsible panel
     _Requirements: 13.5_
-  - [~] 10.6 Manually verify UI renders correctly for one text order, one file upload, and one approval action
+  - [ ] 10.6 Manually verify UI renders correctly for one text order, one file upload, and one approval action
     _Requirements: 13.1, 13.2, 13.3_
 
 - [ ] 11. End-to-End and Property-Based Tests
-  - [~] 11.1 Write `tests/test_e2e.py` with all 10 E2E tests using `TestClient` and `SIE_MODE=mock`, asserting on synchronous JSON response and DB state: (1) Hinglish text order, (2) Marathi voice note, (3) chit image, (4) PDF PO partial fill, (5) messy reference matched, (6) ambiguous item → `CLARIFYING`, (7) unknown item → `no_match`, (8) overdue credit → `PENDING_APPROVAL`, (9) guard blocks unsafe message, (10) two-turn conversation
+  - [ ] 11.1 Write `tests/test_e2e.py` with all 10 E2E tests using `TestClient` and `SIE_MODE=mock`, asserting on synchronous JSON response and DB state: (1) Hinglish text order, (2) Marathi voice note, (3) chit image, (4) PDF PO partial fill, (5) messy reference matched, (6) ambiguous item → `CLARIFYING`, (7) unknown item → `no_match`, (8) overdue credit → `PENDING_APPROVAL`, (9) guard blocks unsafe message, (10) two-turn conversation
     _Requirements: 15.1_
-  - [~] 11.2 Write `tests/test_properties.py` implementing Properties 1–18 from the design with `@settings(max_examples=15)` for E2E webhook properties and `@settings(max_examples=50)` for unit properties
+  - [ ] 11.2 Write `tests/test_properties.py` implementing Properties 1–18 from the design with `@settings(max_examples=15)` for E2E webhook properties and `@settings(max_examples=50)` for unit properties
     _Requirements: 15.1, 15.2, 15.3_
-  - [~] 11.3 Verify all 10 E2E tests and all 18 property tests pass with `SIE_MODE=mock` and no network access
+  - [ ] 11.3 Verify all 10 E2E tests and all 18 property tests pass with `SIE_MODE=mock` and no network access
     _Requirements: 15.4_
-  - [~] 11.4 Run `pytest` (full suite) and confirm exit code 0
+  - [ ] 11.4 Run `pytest` (full suite) and confirm exit code 0
     _Requirements: 15.5_
 
 - [ ] 12. Demo Runner and Submission Deliverables
-  - [~] 12.1 Create `scripts/demo.py` with five labelled cases posting to the webhook and printing reply text and order JSON: (1) Hinglish messy reference matched, (2) Marathi voice note fixture, (3) handwritten chit image, (4) ambiguous item — agent asks rather than guesses, (5) overdue-credit order held with explanation
+  - [ ] 12.1 Create `scripts/demo.py` with five labelled cases posting to the webhook and printing reply text and order JSON: (1) Hinglish messy reference matched, (2) Marathi voice note fixture, (3) handwritten chit image, (4) ambiguous item — agent asks rather than guesses, (5) overdue-credit order held with explanation
     _Requirements: 16.8_
-  - [~] 12.2 Add `GET /demo/run` endpoint in `app/api/demo.py` and a "Run Demo" button in `web/index.html` that plays the five cases into the chat and trace panel sequentially
+  - [ ] 12.2 Add `GET /demo/run` endpoint in `app/api/demo.py` and a "Run Demo" button in `web/index.html` that plays the five cases into the chat and trace panel sequentially
     _Requirements: 13.4, 13.5_
-  - [~] 12.3 Write final `README.md`: four workflow lines at top, "What already exists" section (Wati, Interakt, Udaan, Jumbotail — and what this agent adds), "SIE Usage" table, Mermaid architecture diagram, setup instructions including `scripts/check_sie_models.py` step, sentence "Superlinked has permission to republish this project as an example."
+  - [ ] 12.3 Write final `README.md`: four workflow lines at top, "What already exists" section (Wati, Interakt, Udaan, Jumbotail — and what this agent adds), "SIE Usage" table, Mermaid architecture diagram, setup instructions including `scripts/check_sie_models.py` step, sentence "Superlinked has permission to republish this project as an example."
     _Requirements: 16.1, 16.2, 16.3, 16.4, 16.5, 16.7_
-  - [~] 12.4 Add `LICENSE` file with MIT license text
+  - [ ] 12.4 Add `LICENSE` file with MIT license text
     _Requirements: 16.6_
-  - [~] 12.5 Run `python scripts/demo.py` confirming all five cases complete; run `pytest` confirming exit code 0
+  - [ ] 12.5 Run `python scripts/demo.py` confirming all five cases complete; run `pytest` confirming exit code 0
     _Requirements: 16.8, 15.5_
 
 ## Notes
