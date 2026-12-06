@@ -167,13 +167,13 @@ This plan implements the full Nashik Wholesale Kirana AI WhatsApp Order Desk in 
     _Requirements: 15.5_
 
 - [ ] 12. Demo Runner and Submission Deliverables
-  - [ ] 12.1 Create `scripts/demo.py` with five labelled cases posting to the webhook and printing reply text and order JSON: (1) Hinglish messy reference matched, (2) Marathi voice note fixture, (3) handwritten chit image, (4) ambiguous item — agent asks rather than guesses, (5) overdue-credit order held with explanation
+  - [x] 12.1 Create `scripts/demo.py` with five labelled cases posting to the webhook and printing reply text and order JSON: (1) Hinglish messy reference matched, (2) Marathi voice note fixture, (3) handwritten chit image, (4) ambiguous item — agent asks rather than guesses, (5) overdue-credit order held with explanation
     _Requirements: 16.8_
-  - [ ] 12.2 Add `GET /demo/run` endpoint in `app/api/demo.py` and a "Run Demo" button in `web/index.html` that plays the five cases into the chat and trace panel sequentially
+  - [x] 12.2 Add `GET /demo/run` endpoint in `app/api/demo.py` and a "Run Demo" button in `web/index.html` that plays the five cases into the chat and trace panel sequentially
     _Requirements: 13.4, 13.5_
-  - [ ] 12.3 Write final `README.md`: four workflow lines at top, "What already exists" section (Wati, Interakt, Udaan, Jumbotail — and what this agent adds), "SIE Usage" table, Mermaid architecture diagram, setup instructions including `scripts/check_sie_models.py` step, sentence "Superlinked has permission to republish this project as an example."
+  - [x] 12.3 Write final `README.md`: four workflow lines at top, "What already exists" section (Wati, Interakt, Udaan, Jumbotail — and what this agent adds), "SIE Usage" table, Mermaid architecture diagram, setup instructions including `scripts/check_sie_models.py` step, sentence "Superlinked has permission to republish this project as an example."
     _Requirements: 16.1, 16.2, 16.3, 16.4, 16.5, 16.7_
-  - [ ] 12.4 Add `LICENSE` file with MIT license text
+  - [x] 12.4 Add `LICENSE` file with MIT license text
     _Requirements: 16.6_
   - [ ] 12.5 Run `python scripts/demo.py` confirming all five cases complete; run `pytest` confirming exit code 0
     _Requirements: 16.8, 15.5_

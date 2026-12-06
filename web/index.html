@@ -11,9 +11,11 @@
     header { background: #075e54; color: #fff; padding: 12px 20px; display: flex; align-items: center; gap: 12px; }
     header h1 { font-size: 1.1rem; font-weight: 600; }
     .badge { background: #25d366; color: #fff; border-radius: 999px; padding: 2px 10px; font-size: 0.75rem; }
-    .tab-bar { display: flex; background: #128c7e; }
+    .tab-bar { display: flex; background: #128c7e; align-items: center; }
     .tab-bar button { flex: 1; padding: 10px; color: #fff; background: transparent; border: none; cursor: pointer; font-size: 0.9rem; border-bottom: 3px solid transparent; }
     .tab-bar button.active { border-bottom-color: #25d366; font-weight: 600; }
+    .btn-demo { background: #25d366 !important; color: #fff !important; border-radius: 6px !important; margin: 4px 8px !important; padding: 6px 14px !important; font-size: 0.82rem !important; flex: none !important; border-bottom: none !important; }
+    .btn-demo:hover { background: #1db954 !important; }
     .tab-content { display: none; flex: 1; overflow: hidden; }
     .tab-content.active { display: flex; }
 
@@ -35,7 +37,7 @@
     .quick-fills button { font-size: 0.72rem; background: #fff; border: 1px solid #ccc; border-radius: 999px; padding: 3px 10px; cursor: pointer; }
     .quick-fills button:hover { background: #e0f7ea; }
 
-    /* ---- Trace panel ---- */
+    /* ---- Trace / right panel ---- */
     .sim-right { flex: 1; overflow-y: auto; background: #fff; padding: 16px; }
     .trace-title { font-weight: 700; font-size: 1rem; color: #075e54; margin-bottom: 12px; }
     #trace-panel { font-size: 0.82rem; color: #333; }
@@ -65,7 +67,6 @@
     summary { padding: 10px 14px; cursor: pointer; font-size: 0.88rem; font-weight: 500; list-style: none; display: flex; justify-content: space-between; align-items: center; }
     summary::-webkit-details-marker { display: none; }
     .order-detail-body { padding: 12px 14px; font-size: 0.82rem; border-top: 1px solid #eee; }
-    pre.json-view { background: #f8f8f8; padding: 10px; border-radius: 4px; overflow-x: auto; white-space: pre-wrap; font-size: 0.78rem; }
 
     /* htmx indicator */
     .htmx-indicator { opacity: 0; transition: opacity 0.2s; }
@@ -86,23 +87,29 @@
   <button class="active" onclick="showTab('simulator', this)">💬 Simulator</button>
   <button onclick="showTab('approvals', this); loadApprovals()">✅ Approvals</button>
   <button onclick="showTab('orders', this); loadOrders()">📦 Orders</button>
+  <button class="btn-demo"
+          hx-get="/demo/run"
+          hx-target="#trace-panel"
+          hx-swap="innerHTML"
+          hx-indicator="#demo-spinner"
+          onclick="showTab('simulator', document.querySelector('.tab-bar button'))">
+    ▶ Run Demo
+    <span class="htmx-indicator" id="demo-spinner" style="font-size:0.75rem"> ⏳</span>
+  </button>
 </div>
 
 <!-- ============================= SIMULATOR TAB ============================= -->
 <div id="tab-simulator" class="tab-content active">
   <div class="sim-left">
-    <div class="chat-header">
-      WhatsApp Order Simulator
-    </div>
+    <div class="chat-header">WhatsApp Order Simulator</div>
 
     <div id="chat-thread">
       <div class="bubble inbound">
-        <span>👋 Select a buyer below and send a message to start.</span>
+        <span>👋 Select a buyer below and send a message, or click <strong>▶ Run Demo</strong> to see five pre-scripted cases.</span>
       </div>
     </div>
 
     <div class="input-area">
-      <!-- Quick-fill sample scenarios -->
       <div class="quick-fills">
         <button onclick="fillMessage('Maggi 10 box aur sunflower oil 15 litre chahiye')">Hinglish order</button>
         <button onclick="fillMessage('मला मॅगी 10 बॉक्स आणि सूर्यफूल तेल 15 लिटर हवे')">Marathi order</button>
@@ -112,12 +119,11 @@
         <button onclick="fillMessage('1')">Clarify: pick 1</button>
       </div>
 
-      <!-- Buyer + message type selector -->
       <div class="input-row">
         <select id="buyer-select" title="Select buyer">
           <option value="">— enter phone or select buyer —</option>
           {% for b in buyers %}
-          <option value="{{ b.phone }}">{{ b.name }} ({{ b.phone }})</option>
+          <option value="{{ b["phone"] }}">{{ b["name"] }} ({{ b["phone"] }})</option>
           {% endfor %}
         </select>
         <select id="msg-type" title="Message type">
@@ -128,7 +134,6 @@
         </select>
       </div>
 
-      <!-- Text input + file upload + send -->
       <form id="send-form"
             hx-post="/ui/send"
             hx-target="#htmx-swap-target"
@@ -147,16 +152,14 @@
         </div>
       </form>
 
-      <!-- HTMX swap target: chat bubbles appear here -->
       <div id="htmx-swap-target"></div>
     </div>
   </div>
 
-  <!-- Right: reasoning trace panel -->
   <div class="sim-right">
-    <div class="trace-title">🔍 Reasoning Trace</div>
+    <div class="trace-title">🔍 Reasoning Trace / Demo Results</div>
     <div id="trace-panel">
-      <p style="color:#aaa;font-size:0.85rem">Send a message to see the step-by-step reasoning trace here.</p>
+      <p style="color:#aaa;font-size:0.85rem">Send a message or click <strong>▶ Run Demo</strong> to see results here.</p>
     </div>
   </div>
 </div>
@@ -176,61 +179,36 @@
 </div>
 
 <script>
-// ---------------------------------------------------------------------------
-// Tab switching
-// ---------------------------------------------------------------------------
 function showTab(name, btn) {
   document.querySelectorAll('.tab-content').forEach(el => el.classList.remove('active'));
-  document.querySelectorAll('.tab-bar button').forEach(el => el.classList.remove('active'));
+  document.querySelectorAll('.tab-bar button:not(.btn-demo)').forEach(el => el.classList.remove('active'));
   document.getElementById('tab-' + name).classList.add('active');
-  btn.classList.add('active');
+  if (btn && !btn.classList.contains('btn-demo')) btn.classList.add('active');
 }
 
-// ---------------------------------------------------------------------------
-// Form preparation
-// ---------------------------------------------------------------------------
 function prepareForm(e) {
   const phone = document.getElementById('buyer-select').value;
   document.getElementById('phone-hidden').value = phone || '+919999999999';
   document.getElementById('msg-type-hidden').value = document.getElementById('msg-type').value;
 }
 
-// ---------------------------------------------------------------------------
-// Quick-fill helpers
-// ---------------------------------------------------------------------------
 function fillMessage(text) {
   document.getElementById('msg-body').value = text;
 }
 
-// ---------------------------------------------------------------------------
-// After HTMX swap: move chat bubbles into the thread and update trace panel
-// ---------------------------------------------------------------------------
 document.body.addEventListener('htmx:afterSwap', function(evt) {
   if (evt.detail.target.id === 'htmx-swap-target') {
-    // Move the chat bubbles into the thread
     const swap = document.getElementById('htmx-swap-target');
     const thread = document.getElementById('chat-thread');
-    const bubbles = swap.querySelectorAll('.bubble');
-    bubbles.forEach(b => { thread.appendChild(b); });
-
-    // Update trace panel
+    swap.querySelectorAll('.bubble').forEach(b => thread.appendChild(b));
     const traceSrc = swap.querySelector('[data-trace-html]');
-    if (traceSrc) {
-      document.getElementById('trace-panel').innerHTML = traceSrc.innerHTML;
-    }
-
-    // Clear input
+    if (traceSrc) document.getElementById('trace-panel').innerHTML = traceSrc.innerHTML;
     document.getElementById('msg-body').value = '';
     swap.innerHTML = '';
-
-    // Scroll chat to bottom
     thread.scrollTop = thread.scrollHeight;
   }
 });
 
-// ---------------------------------------------------------------------------
-// Load approvals and orders tabs
-// ---------------------------------------------------------------------------
 function loadApprovals() {
   htmx.ajax('GET', '/ui/approvals', {target: '#approvals-container', swap: 'innerHTML'});
 }
@@ -253,15 +231,12 @@ function loadOrders() {
           <div class="order-detail-body"
                hx-get="/ui/orders/${o.order_id}"
                hx-trigger="toggle once"
-               hx-swap="innerHTML">
-            Loading…
-          </div>
+               hx-swap="innerHTML">Loading…</div>
         </details>
       `).join('');
       htmx.process(container);
     });
 }
 </script>
-
 </body>
 </html>

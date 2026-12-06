@@ -1,0 +1,60 @@
+{# Rendered by GET /demo/run — five demo case results. #}
+<div style="padding: 4px 0">
+  <h3 style="color:#075e54;font-size:1rem;font-weight:700;margin-bottom:12px">
+    🎬 Demo Results — 5 Cases
+  </h3>
+
+  {% for case in cases %}
+  <div style="border:1px solid #dee2e6;border-radius:8px;padding:14px;margin-bottom:12px;background:#fafafa">
+    <div style="display:flex;align-items:center;gap:10px;margin-bottom:8px">
+      <span style="background:#075e54;color:#fff;border-radius:50%;width:26px;height:26px;display:inline-flex;align-items:center;justify-content:center;font-size:0.8rem;font-weight:700;flex-shrink:0">{{ case["case_num"] }}</span>
+      <strong style="font-size:0.95rem">{{ case["title"] }}</strong>
+      <span style="margin-left:auto;font-size:0.72rem;padding:2px 8px;border-radius:999px;
+        {% if case["status"] in ['pending_approval','clarifying'] %}background:#fff3cd;color:#856404
+        {% elif case["status"] == 'draft' %}background:#d1e7dd;color:#0f5132
+        {% elif case["status"] == 'rejected' %}background:#f8d7da;color:#842029
+        {% else %}background:#e2e3e5;color:#383d41{% endif %}">
+        {{ case["status"] }}
+      </span>
+    </div>
+
+    <table style="width:100%;font-size:0.8rem;border-collapse:collapse">
+      <tr>
+        <td style="color:#888;padding:2px 6px 2px 0;width:120px">Input</td>
+        <td style="padding:2px 0"><em>{{ case["input"] }}</em></td>
+      </tr>
+      <tr>
+        <td style="color:#888;padding:2px 6px 2px 0">Language</td>
+        <td>{{ case["language"] }}</td>
+      </tr>
+      <tr>
+        <td style="color:#888;padding:2px 6px 2px 0">Intent</td>
+        <td>{{ case["intent"] }}</td>
+      </tr>
+      <tr>
+        <td style="color:#888;padding:2px 6px 2px 0">Guard</td>
+        <td>
+          <span style="font-size:0.72rem;padding:1px 7px;border-radius:999px;
+            {% if case["guard_verdict"] == 'SAFE' %}background:#d1e7dd;color:#0f5132
+            {% else %}background:#f8d7da;color:#842029{% endif %}">
+            {{ case["guard_verdict"] }}
+          </span>
+        </td>
+      </tr>
+      <tr>
+        <td style="color:#888;padding:2px 6px 2px 0;vertical-align:top">Reply</td>
+        <td style="font-style:italic;color:#333">{{ case["reply_text"][:160] or "(no reply)" }}</td>
+      </tr>
+      {% if case["trace_id"] %}
+      <tr>
+        <td style="color:#888;padding:2px 6px 2px 0">Trace</td>
+        <td>
+          <a href="#" onclick="htmx.ajax('GET','/ui/trace/{{ case["trace_id"] }}',{target:'#trace-panel',swap:'innerHTML'});return false"
+             style="color:#075e54;font-size:0.75rem">🔍 View trace</a>
+        </td>
+      </tr>
+      {% endif %}
+    </table>
+  </div>
+  {% endfor %}
+</div>
