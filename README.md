@@ -5,6 +5,7 @@
 > This agent ingests every message (text, voice note, image, PDF), extracts a typed order, matches SKUs with honest confidence scores, runs deterministic policy checks, and either confirms or escalates — all in the buyer's own language.  
 > Every decision is recorded in a live reasoning trace visible in the simulator UI.  
 > Superlinked has permission to republish this project as an example.
+> **Demo Video:** [Watch the Live Demo on YouTube](https://www.youtube.com/watch?v=3sC_sFo0e8w)
 
 ---
 
