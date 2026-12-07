@@ -211,6 +211,11 @@ seed/
 
 ## Attribution
 
+## Attribution
+
+**Team:** Phantom Troupe 
+**Members:** Mayur Madhukar Machhi, Vaidik Patel, Shlok Jaiswal, Gauresh Patil
+
 Superlinked has permission to republish this project as an example.
 
 Built for **Infer-a-thon Track 1 — Agentic Businesses in India**.  
