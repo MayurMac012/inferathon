@@ -34,7 +34,7 @@ flowchart TD
 
     UI -->|send message / upload| WH
     WH --> PIPE
-    PIPE -->|transcribe / OCR / doc-parse\nencode / score / generate| SIE
+    PIPE -->|extract / encode / score\nchat_completions| SIE
     PIPE -->|stock / credit / scheme\nMOV / route / threshold| RULES
     PIPE -->|read/write| DB
     PIPE -->|send reply after guard| WA
@@ -49,13 +49,13 @@ flowchart TD
 POST /webhook/whatsapp
   1. Validate payload (Pydantic) → 422 if invalid
   2. Persist raw message to messages table
-  3. Perceive: transcribe / OCR / doc-parse (SIE extract)
-  4. Classify intent + detect language (SIE extract)
-  5. Extract typed order JSON (SIE extract)
-  6. SKU matching: encode → cosine retrieval top-20 → rerank → threshold
+  3. Perceive: audio → extract(transcribe_model), image → extract(ocr_model), doc → extract(doc_model)
+  4. Classify intent via extract(intent_model); if confidence < 0.60 or intent = other, re-classify via chat_completions(generate_model)
+  5. Extract typed order JSON via chat_completions(generate_model)
+  6. SKU matching: encode(embed_model) → cosine retrieval top-20 → score(rerank_model) → threshold
   7. Rules: stock → scheme → credit → MOV → route → threshold → escalation
-  8. Compose reply (SIE generate for Hinglish/Marathi)
-  9. Guard check (SIE generate — guardrail model)
+  8. Compose reply via chat_completions(generate_model) for Hinglish/Marathi
+  9. Guard check via chat_completions(guard_model)
  10. Persist outbound message, save reasoning trace
  11. Return {status, order_id, trace_id, reply_text} HTTP 200
 ```
@@ -69,17 +69,17 @@ env var → `sie_models_verified.json` → hard-coded fallback.
 Run `scripts/check_sie_models.py` once against the live SIE tenant to regenerate
 `sie_models_verified.json`.
 
-| Pipeline Role | Env Var | Verified Model ID | SIE Primitive |
-|---|---|---|---|
-| Speech-to-text | `SIE_TRANSCRIBE_MODEL` | `openai/whisper-large-v3-turbo` | `transcribe` |
-| Image OCR | `SIE_OCR_MODEL` | `lightonai/LightOnOCR-3-4B:markdown` | `extract` |
-| Document parse | `SIE_DOC_MODEL` | `docling` | `extract` |
-| Intent classification | `SIE_INTENT_MODEL` | `fastino/GLiNER2.5-Decide` | `extract` |
-| Order entity extraction | `SIE_EXTRACT_MODEL` | `urchade/gliner_multi-v2.1` | `extract` |
-| Dense embedding | `SIE_EMBED_MODEL` | `BAAI/bge-m3` | `encode` |
-| Reranking | `SIE_RERANK_MODEL` | `Qwen/Qwen3-Reranker-4B` | `score` |
-| Reply generation | `SIE_GENERATE_MODEL` | `Qwen/Qwen3.5-4B` | `generate` |
-| Safety guardrail | `SIE_GUARD_MODEL` | `Qwen/Qwen3Guard-Gen-4B` | `generate` |
+| Pipeline Role | Env Var | Verified Model ID | SIE Primitive | Notes |
+|---|---|---|---|---|
+| Speech-to-text | `SIE_TRANSCRIBE_MODEL` | `openai/whisper-large-v3-turbo` | `extract` | |
+| Image OCR | `SIE_OCR_MODEL` | `lightonai/LightOnOCR-3-4B:markdown` | `extract` | |
+| Document parse | `SIE_DOC_MODEL` | `docling` | `extract` | |
+| Intent classification | `SIE_INTENT_MODEL` | `fastino/GLiNER2.5-Decide` | `extract` → `chat_completions` | Falls back to `Qwen/Qwen3.5-4B` via `chat_completions` when confidence < 0.60 or intent = `other` |
+| Order entity extraction | `SIE_EXTRACT_MODEL` | `urchade/gliner_multi-v2.1` *(configured)* | `chat_completions` | Structured JSON extraction always calls `Qwen/Qwen3.5-4B` via `chat_completions` |
+| Dense embedding | `SIE_EMBED_MODEL` | `BAAI/bge-m3` | `encode` | |
+| Reranking | `SIE_RERANK_MODEL` | `Qwen/Qwen3-Reranker-4B` | `score` | |
+| Reply generation | `SIE_GENERATE_MODEL` | `Qwen/Qwen3.5-4B` | `chat_completions` | |
+| Safety guardrail | `SIE_GUARD_MODEL` | `Qwen/Qwen3Guard-Gen-4B` | `chat_completions` | |
 
 ---
 
@@ -93,8 +93,8 @@ Run `scripts/check_sie_models.py` once against the live SIE tenant to regenerate
 ### 2. Install
 
 ```bash
-git clone <repo>
-cd luma
+git clone https://github.com/MayurMac012/inferathon.git
+cd inferathon
 python -m venv .venv
 .venv\Scripts\activate        # Windows
 # source .venv/bin/activate   # macOS/Linux
@@ -106,9 +106,12 @@ pip install -r requirements.txt
 ```env
 SIE_API_KEY=sk-sie-<your-key>
 SIE_BASE_URL=https://api.superlinked.com
+SIE_MODE=live
 WHATSAPP_MODE=mock
 WHATSAPP_VERIFY_TOKEN=inferathon_mock_token_123
 ```
+
+> `SIE_MODE=live` calls real SIE models (requires `SIE_API_KEY`). Set `SIE_MODE=mock` to run fully offline against local fixtures — no API key needed.
 
 ### 4. Verify SIE model availability (live mode only)
 
