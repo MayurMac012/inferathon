@@ -210,7 +210,6 @@ seed/
 
 ---
 
-## Attribution
 
 ## Attribution
 
